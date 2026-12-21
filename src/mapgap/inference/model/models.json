@@ -1,20 +1,20 @@
 {
-  "zenodo_record": "23001613",
+  "zenodo_record": "25506444",
   "models": {
     "v1": {
-      "filename": "tauso_score_v1_clean_exp_med.json",
+      "filename": "mapgap_score_v1_clean_exp_med.json",
       "md5": "6a889c53517eb6352b12f807ea45d308"
     },
     "v1_clean_exp_low": {
-      "filename": "tauso_score_v1_clean_exp_low.json",
+      "filename": "mapgap_score_v1_clean_exp_low.json",
       "md5": "fa3be2e3fc35d054e06479d0ce76d0b7"
     },
     "v1_regression_low": {
-      "filename": "tauso_score_v1_regression_low.json",
+      "filename": "mapgap_score_v1_regression_low.json",
       "md5": "d085fc0e8b0de26b26132087ac3a284e"
     },
     "v1_regression_med": {
-      "filename": "tauso_score_v1_regression_med.json",
+      "filename": "mapgap_score_v1_regression_med.json",
       "md5": "438c8228b1a363282c26a0716a3239c1"
     }
   }

@@ -12,7 +12,7 @@ authors:
     # Add co-authors before archival release if desired
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.23001613"
+    value: "10.5281/zenodo.25506444"
     description: "MAP-GAP v1.0.0 trained XGBoost models"
   - type: doi
     value: "10.5281/zenodo.24633887"

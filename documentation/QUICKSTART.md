@@ -27,7 +27,7 @@ mamba deactivate && mamba activate mapgap
 ```bash
 mapgap setup-all            # genome + bowtie off-target index + omics + rRNA reference
 mapgap build-cell-context   # per-cell expression, CAI weights, human tGCN
-mapgap setup-model          # trained MAP-GAP v1.0.0 XGBoost booster (Zenodo 23001613)
+mapgap setup-model          # trained MAP-GAP v1.0.0 XGBoost booster (Zenodo 25506444)
 ```
 
 Most of the time here is the genome download and the off-target index build — expect the better part of an hour. Pass `-t $(nproc)` to `setup-all` to parallelize indexing. See [Data Setup](DATA_SETUP.md) for the step-by-step path and what each dataset is for.

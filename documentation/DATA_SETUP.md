@@ -9,7 +9,7 @@ Install MAP-GAP first ([Installation](INSTALLATION.md)). Everything below writes
 ```bash
 mapgap setup-all            # genome + bowtie index + omics + rRNA reference
 mapgap build-cell-context   # per-cell expression, CAI weights, human tGCN
-mapgap setup-model          # trained MAP-GAP v1.0.0 XGBoost booster (Zenodo 23001613)
+mapgap setup-model          # trained MAP-GAP v1.0.0 XGBoost booster (Zenodo 25506444)
 ```
 
 `setup-all` is idempotent: datasets already present are verified by hash and skipped unless `--force` is given. On a multi-core machine, pass `-t $(nproc)` to parallelize the bowtie index. Expect the better part of an hour, most of it in indexing.
@@ -73,7 +73,7 @@ Writes `cell_cohort.json`, `processed_expression/`, and `cai_weights.json` to th
 mapgap setup-model
 ```
 
-Downloads the trained MAP-GAP `v1.0.0` XGBoost booster from Zenodo (`10.5281/zenodo.23001613`), verifies its MD5 checksum, and caches it under `<MAPGAP_DATA_DIR>/models/`.
+Downloads the trained MAP-GAP `v1.0.0` XGBoost booster from Zenodo (`10.5281/zenodo.25506444`), verifies its MD5 checksum, and caches it under `<MAPGAP_DATA_DIR>/models/`.
 
 ## Verifying
 
