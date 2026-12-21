@@ -9,18 +9,18 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from tauso.features.self_aso.self_aso import (
+from mapgap.features.self_aso.self_aso import (
     FEATURE_NAMES,
     calculate_self_aso,
     encode,
 )
-from tauso.features.self_aso.weights import (
+from mapgap.features.self_aso.weights import (
     DINUCLEOTIDE_ENERGY,
     MISMATCH_ENERGY,
     MODIFICATION_BONUS,
     TANDEM_MISMATCH_ENERGY,
 )
-from tauso.populate.populate_self_aso import (
+from mapgap.populate.populate_self_aso import (
     RNA_FOLD_FEATURE,
     populate_self_aso_features,
     self_aso_feature_name,

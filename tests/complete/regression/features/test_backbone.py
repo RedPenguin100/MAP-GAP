@@ -1,6 +1,6 @@
 import pytest
 
-from tauso.populate.populate_backbone import populate_backbone_features
+from mapgap.populate.populate_backbone import populate_backbone_features
 
 
 @pytest.mark.parametrize("sampled_base_data", [10000], indirect=True)

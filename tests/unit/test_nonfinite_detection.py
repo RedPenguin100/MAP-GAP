@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from tauso.inference import DEFAULT_VERSION, load_finite_features, load_model
-from tauso.inference.scoring import classify_nonfinite, find_nonfinite
+from mapgap.inference import DEFAULT_VERSION, load_finite_features, load_model
+from mapgap.inference.scoring import classify_nonfinite, find_nonfinite
 
 
 @pytest.fixture(scope="module")

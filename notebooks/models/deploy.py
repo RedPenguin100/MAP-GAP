@@ -30,7 +30,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # repo root, for the notebooks.* imports
 from notebooks.models import common
 
-from tauso.inference.scoring import DEFAULT_VERSION, MODEL_DIR
+from mapgap.inference.scoring import DEFAULT_VERSION, MODEL_DIR
 
 CONFIGS = json.loads((Path(__file__).parent / "deploy_parameters.json").read_text())
 
@@ -39,7 +39,7 @@ def shard_dir():
     """Where the feature pipeline writes its per-feature shards."""
     from notebooks.features.feature_extraction import _get_saved_features_dir
 
-    from tauso.populate.feature_cache import loose_shard_dir
+    from mapgap.populate.feature_cache import loose_shard_dir
 
     return Path(loose_shard_dir(_get_saved_features_dir("oligo")))
 
@@ -124,14 +124,14 @@ def main():
 
     model = common.train(train_df, features, variant, params, rounds, seed=args.seed)
 
-    booster = common.RESULTS_DIR / f"tauso_score_{args.version}_{config_name}.json"
+    booster = common.RESULTS_DIR / f"mapgap_score_{args.version}_{config_name}.json"
     booster.parent.mkdir(parents=True, exist_ok=True)
     model.save_model(str(booster))
 
     # What the package scores with: the feature order, and the features a NaN is a failure in.
     finite = sorted(f for f in features if not train_df[f].isna().any())
-    (MODEL_DIR / f"tauso_score_{args.version}.features.txt").write_text("\n".join(features) + "\n")
-    (MODEL_DIR / f"tauso_score_{args.version}.finite.txt").write_text("\n".join(finite) + "\n")
+    (MODEL_DIR / f"mapgap_score_{args.version}.features.txt").write_text("\n".join(features) + "\n")
+    (MODEL_DIR / f"mapgap_score_{args.version}.finite.txt").write_text("\n".join(finite) + "\n")
 
     if args.data == "trainval":
         # Keep the test predictions: the model-comparison figures read one file per model, and
@@ -149,8 +149,8 @@ def main():
 
     print(
         f"\n  -> {booster}  ({len(features)} features, {len(finite)} never missing)"
-        f"\n  -> {MODEL_DIR / f'tauso_score_{args.version}.features.txt'}"
-        f"\n  -> {MODEL_DIR / f'tauso_score_{args.version}.finite.txt'}"
+        f"\n  -> {MODEL_DIR / f'mapgap_score_{args.version}.features.txt'}"
+        f"\n  -> {MODEL_DIR / f'mapgap_score_{args.version}.finite.txt'}"
     )
 
 

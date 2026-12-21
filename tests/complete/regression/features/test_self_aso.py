@@ -1,6 +1,6 @@
 import pytest
 
-from tauso.populate.populate_self_aso import populate_self_aso_features
+from mapgap.populate.populate_self_aso import populate_self_aso_features
 
 
 @pytest.mark.parametrize("mini_sampled_data", [10000], indirect=True)

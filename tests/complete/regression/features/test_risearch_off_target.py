@@ -2,9 +2,9 @@ import pytest
 from notebooks.data.OligoAI.parse_chemistry import assign_chemistry
 from tests.complete.conftest import get_n_jobs
 
-from tauso.data.consts import CELL_LINE_DEPMAP
-from tauso.expression.cohort import load_cohort_expression
-from tauso.populate.populate_off_target import populate_off_target_specific
+from mapgap.data.consts import CELL_LINE_DEPMAP
+from mapgap.expression.cohort import load_cohort_expression
+from mapgap.populate.populate_off_target import populate_off_target_specific
 
 
 @pytest.fixture(scope="module")

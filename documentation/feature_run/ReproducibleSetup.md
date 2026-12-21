@@ -21,7 +21,7 @@ Derived locations (used throughout):
 | `$BASE/MAP-GAP`      | the repo clone |
 | `$BASE/bin`          | the micromamba binary |
 | `$BASE/micromamba`   | env + package store (`MAMBA_ROOT_PREFIX`) |
-| `$BASE/.tauso_data`  | downloaded data (`MAPGAP_DATA_DIR` / `TAUSO_DATA_DIR`) |
+| `$BASE/.mapgap_data` | downloaded data (`MAPGAP_DATA_DIR`) |
 
 Reproducibility anchors: the **explicit lock** (`conda-linux-64-dev.lock`) + a
 **pinned git commit**. Record both with any run.
@@ -87,8 +87,8 @@ overrides:
 bash "$BASE/MAP-GAP/documentation/feature_run/build_env.sh"
 ```
 
-It creates the env `tauso_repro` from `conda-linux-64-dev.lock` (only if
-missing), then editable-installs `tauso` (`uv` if present, else `pip`), then
+It creates the env `mapgap_repro` from `conda-linux-64-dev.lock` (only if
+missing), then editable-installs `mapgap` (`uv` if present, else `pip`), then
 verifies.
 
 - Uses the `-dev` lock (includes `uv` + test/dev tooling — same env CI builds).
@@ -123,7 +123,7 @@ It runs (verified against `cli.py`):
   `build-cell-context`) — idempotent, so harmless.
 - Bowtie is the long pole. The script uses `nproc` threads + 2048 MB/thread by
   default; override with `BOWTIE_THREADS` / `BOWTIE_MEM_PER_THREAD`. To isolate
-  just bowtie: `micromamba run -n tauso_repro mapgap setup-bowtie -t <N> --mem-per-thread <MB>`.
+  just bowtie: `micromamba run -n mapgap_repro mapgap setup-bowtie -t <N> --mem-per-thread <MB>`.
 - Downloads genome / DepMap / bowtie sources — needs outbound internet.
 
 ---
@@ -132,7 +132,7 @@ It runs (verified against `cli.py`):
 
 ```bash
 cd "$BASE/MAP-GAP"
-micromamba run -n tauso_repro \
+micromamba run -n mapgap_repro \
   python -u -m notebooks.features.calculate_features --dataset oligo --cpus 64 --overwrite
 ```
 
@@ -146,7 +146,7 @@ micromamba run -n tauso_repro \
 
 ```bash
 cd "$BASE/MAP-GAP"
-micromamba run -n tauso_repro \
+micromamba run -n mapgap_repro \
   python -u notebooks/models/deploy.py --use-calculated
 ```
 
@@ -171,6 +171,6 @@ Every command above is launch-agnostic and expressed relative to `$BASE`. Wrap
 the long-running steps with your scheduler as you see fit; nothing here assumes
 how the command is dispatched. If your launcher passes the command to a single
 shell string (e.g. an `sbatch --wrap`-style wrapper), quote the whole thing —
-`my_launcher "bash $BASE/TAUSO/documentation/feature_run/setup_data.sh"` — which
+`my_launcher "bash $BASE/MAP-GAP/documentation/feature_run/setup_data.sh"` — which
 is also why each phase is a single `bash <script>` rather than a flagged
 command.

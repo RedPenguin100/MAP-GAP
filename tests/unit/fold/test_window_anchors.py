@@ -7,7 +7,7 @@ features rather than raising, and the frozen regressions would only say "numbers
 
 import pytest
 
-from tauso.features.fold.vienna_access import window_starts
+from mapgap.features.fold.vienna_access import window_starts
 
 SENSE_START, SENSE_LENGTH = 60, 20
 
@@ -54,7 +54,7 @@ def test_unknown_anchor_raises():
 
 
 def test_reducers_are_named_and_unknown_ones_raise():
-    from tauso.features.fold.vienna_access import reduce_energies
+    from mapgap.features.fold.vienna_access import reduce_energies
 
     energies = [1.0, 2.0, 6.0]
     assert reduce_energies(energies, "mean") == 3.0
@@ -65,13 +65,13 @@ def test_reducers_are_named_and_unknown_ones_raise():
 
 def test_a_single_window_has_no_spread():
     """Why the end anchorings are mean-only: std over one window is always zero."""
-    from tauso.features.fold.vienna_access import reduce_energies
+    from mapgap.features.fold.vienna_access import reduce_energies
 
     assert reduce_energies([4.2], "std") == 0.0
 
 
 def test_feature_name_marks_std_and_leaves_mean_unmarked():
-    from tauso.populate.populate_fold import access_feature_name
+    from mapgap.populate.populate_fold import access_feature_name
 
     assert access_feature_name(60, None, 6, "a5", "mean") == "access_f60_sinf_u6_a5"
     assert access_feature_name(60, None, 6, "a5", "std") == "access_f60_sinf_u6_a5_std"

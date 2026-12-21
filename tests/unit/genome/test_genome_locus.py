@@ -1,7 +1,7 @@
 import pytest
 
-from tauso.genome.LocusInfo import GeneType, StrandType
-from tauso.genome.read_human_genome import get_locus_to_data_dict
+from mapgap.genome.LocusInfo import GeneType, StrandType
+from mapgap.genome.read_human_genome import get_locus_to_data_dict
 
 # ── Ground truth ───────────────────────────────────────────────────────────────
 

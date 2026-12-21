@@ -3,8 +3,8 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from tauso.genome.LocusInfo import LocusInfo, StrandType
-from tauso.populate.populate_structure import (
+from mapgap.genome.LocusInfo import LocusInfo, StrandType
+from mapgap.populate.populate_structure import (
     _SPLICE_SCAN_WINDOW,
     assign_cryptic_splice_sites,
     maxent_scorers,

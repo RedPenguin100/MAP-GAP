@@ -1,6 +1,6 @@
 import pytest
 
-from tauso.inference import DEFAULT_VERSION, load_finite_features, load_model
+from mapgap.inference import DEFAULT_VERSION, load_finite_features, load_model
 
 
 def test_finite_features_are_model_features():

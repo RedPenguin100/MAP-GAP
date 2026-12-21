@@ -12,8 +12,8 @@ set -uo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 BASE="$(dirname "$REPO")"
 export MAMBA_ROOT_PREFIX="$BASE/micromamba"
-export MAPGAP_DATA_DIR="${MAPGAP_DATA_DIR:-${TAUSO_DATA_DIR:-$BASE/.tauso_data}}"
-ENV="${ENV:-tauso_repro}"
+export MAPGAP_DATA_DIR="${MAPGAP_DATA_DIR:-$BASE/.mapgap_data}"
+ENV="${ENV:-mapgap_repro}"
 if [ -z "${MM:-}" ]; then
   if [ -x "$BASE/bin/micromamba" ]; then MM="$BASE/bin/micromamba"; else MM="micromamba"; fi
 fi

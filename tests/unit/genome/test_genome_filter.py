@@ -2,8 +2,8 @@ import logging
 
 import pytest
 
-from tauso.common.gtf import filter_gff_genes, filter_gtf_genes
-from tauso.data.data import load_gff_db, load_gtf_db
+from mapgap.common.gtf import filter_gff_genes, filter_gtf_genes
+from mapgap.data.data import load_gff_db, load_gtf_db
 
 logging.basicConfig(level=logging.DEBUG, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)

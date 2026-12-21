@@ -3,11 +3,11 @@ import os
 import pandas as pd
 import pytest
 
-from tauso.data.consts import CELL_LINE_DEPMAP
-from tauso.data.data import get_data_dir
-from tauso.dependencies.depmap import load_cell_line_gene_expression
-from tauso.populate.calculators.cache import AssetCache
-from tauso.populate.populate_context import (
+from mapgap.data.consts import CELL_LINE_DEPMAP
+from mapgap.data.data import get_data_dir
+from mapgap.dependencies.depmap import load_cell_line_gene_expression
+from mapgap.populate.calculators.cache import AssetCache
+from mapgap.populate.populate_context import (
     _SPECIAL_GENES,
     _SPECIAL_TRANSCRIPTS,
     populate_special_gene_expression,
@@ -15,7 +15,7 @@ from tauso.populate.populate_context import (
     populate_target_canonical_transcript,
     populate_target_expression,
 )
-from tauso.timer import Timer
+from mapgap.timer import Timer
 
 
 @pytest.fixture(scope="session")

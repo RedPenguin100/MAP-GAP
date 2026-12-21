@@ -1,7 +1,7 @@
 
 import numpy as np
 
-from tauso.data.consts import CANONICAL_GENE_NAME, INHIBITION_PERCENT
+from mapgap.data.consts import CANONICAL_GENE_NAME, INHIBITION_PERCENT
 
 
 def log_correction(df, correction=0.01):

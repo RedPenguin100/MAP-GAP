@@ -14,7 +14,7 @@ Real genes, the real RIsearch binary, no mocks.
 import pytest
 from pyrisearch_tauso import fasta_targets
 
-from tauso.genome.read_human_genome import get_locus_to_data_dict
+from mapgap.genome.read_human_genome import get_locus_to_data_dict
 
 from .hits import risearch_hits_dataframe
 

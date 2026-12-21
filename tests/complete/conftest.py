@@ -25,22 +25,22 @@ from notebooks.consts import OLIGO_CSV_INDEXED
 from notebooks.data.OligoAI.parse_chemistry import assign_chemistry
 from notebooks.data.OligoAI.utility import standardize_oligo_ai_data
 
-from tauso.algorithms.genomic_context_windows import (
+from mapgap.algorithms.genomic_context_windows import (
     add_external_mrna_and_context_columns,
 )
-from tauso.common.gtf import filter_gtf_genes
-from tauso.data.consts import *
-from tauso.data.consts import CELL_LINE_DEPMAP
-from tauso.data.data import get_data_dir, load_gtf_db
-from tauso.dependencies.depmap import load_cell_line_gene_expression
-from tauso.expression.general import get_general_expression_of_genes
-from tauso.features.context.mrna_halflife import HalfLifeProvider, load_halflife_mapping
-from tauso.features.rbp.load_rbp import load_attract_data
-from tauso.genome.read_human_genome import get_locus_to_data_dict
-from tauso.genome.TranscriptMapper import build_gene_sequence_registry
-from tauso.populate.calculators.calculator import arrow_strings
-from tauso.populate.populate_structure import get_populated_df_with_structure_features
-from tauso.timer import Timer
+from mapgap.common.gtf import filter_gtf_genes
+from mapgap.data.consts import *
+from mapgap.data.consts import CELL_LINE_DEPMAP
+from mapgap.data.data import get_data_dir, load_gtf_db
+from mapgap.dependencies.depmap import load_cell_line_gene_expression
+from mapgap.expression.general import get_general_expression_of_genes
+from mapgap.features.context.mrna_halflife import HalfLifeProvider, load_halflife_mapping
+from mapgap.features.rbp.load_rbp import load_attract_data
+from mapgap.genome.read_human_genome import get_locus_to_data_dict
+from mapgap.genome.TranscriptMapper import build_gene_sequence_registry
+from mapgap.populate.calculators.calculator import arrow_strings
+from mapgap.populate.populate_structure import get_populated_df_with_structure_features
+from mapgap.timer import Timer
 
 
 @pytest.fixture(scope="session")
@@ -100,7 +100,7 @@ def base_data(raw_oligo_data):
         data = standardize_oligo_ai_data(raw_oligo_data)
 
     with Timer("Transfection One Hot Encoding"):
-        from tauso.populate.populate_context import populate_transfection
+        from mapgap.populate.populate_context import populate_transfection
 
         data, _ = populate_transfection(data)
 

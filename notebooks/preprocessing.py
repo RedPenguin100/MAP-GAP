@@ -1,8 +1,8 @@
 import logging
 
 from notebooks.data.OligoAI.parse_chemistry import assign_chemistry
-from tauso.data.consts import *
-from tauso.util import get_antisense
+from mapgap.data.consts import *
+from mapgap.util import get_antisense
 
 logger = logging.getLogger(__name__)
 

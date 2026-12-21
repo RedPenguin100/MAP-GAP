@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from tauso.cli._download import _ensure_zenodo_content_file
+from mapgap.cli._download import _ensure_zenodo_content_file
 
 RECORD = "22693356"  # Computed features for DIAPH3 for the TAUSO model
 OUT = Path(__file__).resolve().parent / "output" / "DIAPH3_ovcar8_lipo"

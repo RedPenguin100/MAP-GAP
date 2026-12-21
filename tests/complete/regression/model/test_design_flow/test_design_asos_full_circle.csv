@@ -1,4 +1,4 @@
-,rank,gene,aso_sequence,length,target_start,target_region,tauso_score_v1
+,rank,gene,aso_sequence,length,target_start,target_region,mapgap_score_v1
 0,1,USER_TMSB10,TCGCGTTGCTGCAGCAAGAA,20,2,exon,-5.8330698013305664
 1,2,USER_TMSB10,CTCGCGTTGCTGCAGCAAGA,20,3,exon,-5.8822088241577148
 2,3,USER_TMSB10,ACTCGCGTTGCTGCAGCAAG,20,4,exon,-9.3773288726806641

@@ -1,7 +1,7 @@
 import pytest
 from tests.complete.conftest import get_n_jobs
 
-from tauso.populate.populate_fold import populate_mfe_features
+from mapgap.populate.populate_fold import populate_mfe_features
 
 
 @pytest.mark.parametrize("mini_sampled_data", [1000], indirect=True)

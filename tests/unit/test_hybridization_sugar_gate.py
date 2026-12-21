@@ -5,7 +5,7 @@ import math
 
 import pytest
 
-from tauso.features.hybridization.hybridization_features import (
+from mapgap.features.hybridization.hybridization_features import (
     get_cet_dna_rna_dg,
     get_cet_wing_dg,
     get_lna_dna_rna_dg,

@@ -3,16 +3,16 @@
 The full-circle test tiles candidate ASOs across a target, featurizes them through the real pipeline,
 scores them with the bundled efficacy model, and regression-checks the consumer view. Needs the full
 feature-pipeline assets (genome, off-target rRNA, expression, ...); provisioned in CI by the setup-*
-steps and locally by `tauso setup-*`. If an asset is missing it fails loudly rather than skipping.
+steps and locally by `mapgap setup-*`. If an asset is missing it fails loudly rather than skipping.
 The validation tests are fast (they raise before any featurization).
 """
 
 import numpy as np
 import pytest
 
-from tauso.aso_generation import design_asos, summarize_design, tox_details
-from tauso.data.consts import ASO_SEQUENCE
-from tauso.inference import score_column
+from mapgap.aso_generation import design_asos, summarize_design, tox_details
+from mapgap.data.consts import ASO_SEQUENCE
+from mapgap.inference import score_column
 
 TMSB10_PREMRNA = "GTTTCTTGCTGCAGCAACGCGAGTGGGAGCACCAGGATCTCGGGCTCGGAACGAGACTGCACGGTGAGTGCGGCGCCGGGGCGGGGGGCCCACCCAGGGTGTGGTCGGATCCGGTGCACCGGGCGGGCGCGCCGCAACCGCGACAGGCGCCCTTCTCGGACCGGACGCAGGGGCCGGCGACCACGCCCTGGGACCGAGAAGAGGGGTGCGGGACGCGCCCAGATCCTCGGCCTTGGGGCTGCTCGGCACGCCTTGGCGCGAGTGCCACGTCGAGAGGCGTCGGCGGGGAGCGCGGAAGGGGACGCTGGCCCCCAGGCCCAGGTCAAGCGCCTTGGTTTGCCCACTAGGATTGTTTTAAGAAAATGGCAGACAAACCAGACATGGGGGAAATCGCCAGCTTCGATAAGGCCAAGCTGAAGAAAACGGAGACGCAGGAGAAGAACACCCTGCCGACCAAAGAGAGTGAGTGTGCCTCGGTCTCCCGCGCCCCAGCCCAGCCCCTCACCCTGCTCTTCCTTGCAAACCCACTCCTCCACCCCCCACCCCGCCGTTGTCCCCGGTGTGGGCGGCCCCGGCCACTCTTTCAGTTTCACAAAGCGCCTTGTTTCTCCCCAGCCCCAAGCTTCCTTCTAAATCCCCACACCTCGTGGGTGCCTCGCCCACACCGGGAAGCACCTCGGTTGCGGGTGGGGGTTGCAGCTCCCCTCCAGCGCCCGCTTCCCGCTCTCCACAGCCATTGAGCAGGAGAAGCGGAGTGAAATTTCCTAAGATCCTGGAGGATTTCCTACCCCCGTCCTCTTCGAGACCCCAGTCGTGATGTGGAGGAAGAGCCACCTGCAAGATGGACACGAGCCACAAGCTGCACTGTGAACCTGGGCACTCCGCGCCGATGCCACCGGCCTGTGGGTCTCTGAAGGGACCCCCCCCCAATCGGACTGCCAAATTCTCCGGTTTGCCCCGGGATATTATAGAAAATTATTTGTATGAATAATGAAAATAAAACACACCTCGTGGCA"
 
@@ -42,7 +42,7 @@ def test_design_asos_full_circle(dataframe_regression):
 def test_design_asos_off_targets_table():
     """off_targets=True returns a tidy per-hit sequence off-target table next to the ranking.
 
-    Needs the Bowtie index (`tauso setup-bowtie`), so it runs under --run-integration. TMSB10 is a
+    Needs the Bowtie index (`mapgap setup-bowtie`), so it runs under --run-integration. TMSB10 is a
     custom gene here, so its own on-target gene symbol is passed via off_target_exclude_genes.
     """
     ranked, offtargets = design_asos(
@@ -110,7 +110,7 @@ MALAT1_TOP10 = (
 
 
 @pytest.mark.skip(
-    reason="the frozen ranking is the one the wet-lab MALAT1 oligos were chosen from, so it records what was predicted before the experiment. tauso_score_v1 ranks the same ten differently "
+    reason="the frozen ranking is the one the wet-lab MALAT1 oligos were chosen from, so it records what was predicted before the experiment. mapgap_score_v1 ranks the same ten differently "
     "(Spearman 0.176). Re-enable once it is settled whether this fixture keeps the earlier ranking or moves to the current model."
 )
 def test_malat1_top10_frozen(dataframe_regression):
@@ -121,7 +121,7 @@ def test_malat1_top10_frozen(dataframe_regression):
     gene, restricted to these ten candidates (a valid shortcut: features are per-candidate), so the
     scores and rank order must reproduce the full design.
     """
-    from tauso.aso_generation import (
+    from mapgap.aso_generation import (
         AssetCache,
         Transfection,
         _apply_standard_metadata,
@@ -130,7 +130,7 @@ def test_malat1_top10_frozen(dataframe_regression):
         generate_aso_features,
         get_initial_data,
     )
-    from tauso.inference import load_model, predict
+    from mapgap.inference import load_model, predict
 
     config = default_config()
     config.cell_line = "A549"

@@ -6,7 +6,7 @@ from notebooks.data.utility import standardize_cell_line
 from notebooks.notebook_utils import get_unique_genes, log_correction
 from notebooks.preprocessing import process_row
 
-from tauso.data.consts import (
+from mapgap.data.consts import (
     ASO_SEQUENCE,
     CANONICAL_GENE_NAME,
     CELL_LINE,
@@ -21,7 +21,7 @@ from tauso.data.consts import (
     resolve_depmap_id,
     resolve_depmap_proxy,
 )
-from tauso.genome.read_human_genome import get_locus_to_data_dict
+from mapgap.genome.read_human_genome import get_locus_to_data_dict
 
 
 def transfection_to_oligo(df):

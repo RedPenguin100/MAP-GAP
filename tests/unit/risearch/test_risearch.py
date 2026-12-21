@@ -2,7 +2,7 @@ from pathlib import Path
 
 from Bio import SeqIO
 
-from tauso.util import get_antisense, get_antisense_rna
+from mapgap.util import get_antisense, get_antisense_rna
 
 from .hits import risearch_hits_dataframe
 

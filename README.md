@@ -7,8 +7,6 @@
 
 **MAP-GAP** is a mechanistic feature-extraction and machine-learning toolkit for designing and ranking antisense oligonucleotide (ASO) gapmers (2′-MOE 5-10-5 20-mers and cEt 3-10-3 16-mers). An interactive web interface is available at **[map-gap.com](https://map-gap.com)**.
 
-> **Naming & compatibility note:** MAP-GAP originated from the Tel Aviv University TAUSO project. While the package transition is in progress, the internal Python import package remains `tauso` and the companion C++ off-target engine remains `pyrisearch-tauso`. The CLI is installed as both `mapgap` and `tauso`, and `MAPGAP_DATA_DIR` takes precedence with automatic fallback to `TAUSO_DATA_DIR`.
-
 ## Key Capabilities
 
 * **679 mechanistic features** spanning transcript context, target accessibility, ASO self-structure, sequence & motifs, hybridization thermodynamics, MD-derived ASO:RNA duplex shape, RNase H1 cleavage preferences, RBP binding, cell-line expression & half-life, off-target burden, chemistry, and toxicity heuristics.
@@ -27,7 +25,7 @@ cd MAP-GAP
 
 # Build the conda environment and install MAP-GAP (editable, with dev extras)
 mamba env create -f environment-dev.yml
-mamba activate tauso
+mamba activate mapgap
 mapgap --help
 ```
 
@@ -35,7 +33,7 @@ mapgap --help
 
 ## Data & Model Setup
 
-Reference genomes, off-target indices, omics tables, and trained model weights are downloaded locally (~10–12 GB total) into `MAPGAP_DATA_DIR` (defaults to `~/.local/share/mapgap`, automatically reusing an existing `~/.local/share/tauso` directory if present):
+Reference genomes, off-target indices, omics tables, and trained model weights are downloaded locally (~10–12 GB total) into `MAPGAP_DATA_DIR` (defaults to `~/.local/share/mapgap`):
 
 ```bash
 mapgap setup-all              # genome, bowtie off-target index, omics, rRNA reference
@@ -50,7 +48,7 @@ mapgap setup-model            # trained MAP-GAP v1.0.0 XGBoost booster (Zenodo 2
 Score and rank candidate ASOs programmatically via `design_asos` (or see the worked scripts `notebooks/prediction/design_MALAT1.py` and `notebooks/prediction/design_DIAPH3.py`):
 
 ```python
-from tauso.aso_generation import design_asos, summarize_design
+from mapgap.aso_generation import design_asos, summarize_design
 
 # Rank candidates for a GRCh38 gene in a target cell line
 ranked = design_asos("MALAT1", cell_line="A549", first_n=200, n_jobs=4)

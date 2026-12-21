@@ -22,31 +22,31 @@ jobs:
         uses: mamba-org/setup-micromamba@v1
         with:
           environment-file: conda-linux-64-dev.lock
-          environment-name: tauso
+          environment-name: mapgap
           cache-downloads: true
           cache-environment: true
-          cache-environment-key: ${{ runner.os }}-tauso-${{ hashFiles('conda-linux-64-dev.lock') }}
+          cache-environment-key: ${{ runner.os }}-mapgap-${{ hashFiles('conda-linux-64-dev.lock') }}
 
       - name: Run Ruff Check (Linting)
-        run: micromamba run -n tauso ruff check src/
+        run: micromamba run -n mapgap ruff check src/
 
       - name: Run Ruff Format (Style)
-        run: micromamba run -n tauso ruff format --check src/
+        run: micromamba run -n mapgap ruff format --check src/
 
       - name: Type check (mypy, informational — non-blocking)
         continue-on-error: true
         run: |
-          micromamba run -n tauso uv pip install mypy
-          micromamba run -n tauso mypy || true
+          micromamba run -n mapgap uv pip install mypy
+          micromamba run -n mapgap mypy || true
 
-      # Catches notebooks importing a name that no longer exists in the tauso
+      # Catches notebooks importing a name that no longer exists in the mapgap
       # package (e.g. a renamed/removed helper) without executing any notebook.
       # Informational only.
       - name: Type check notebooks (mypy, informational — non-blocking)
         continue-on-error: true
         run: |
-          micromamba run -n tauso uv pip install mypy
-          MYPYPATH=src micromamba run -n tauso mypy \
+          micromamba run -n mapgap uv pip install mypy
+          MYPYPATH=src micromamba run -n mapgap mypy \
             --follow-imports=silent \
             --ignore-missing-imports \
             --explicit-package-bases \
@@ -61,7 +61,7 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     env:
-      TAUSO_DATA_DIR: /home/runner/.tauso_data
+      MAPGAP_DATA_DIR: /home/runner/.mapgap_data
 
     defaults:
       run:
@@ -87,41 +87,41 @@ jobs:
           submodules: true
 
       - name: Create Data Directory
-        run: mkdir -p "${{ env.TAUSO_DATA_DIR }}"
+        run: mkdir -p "${{ env.MAPGAP_DATA_DIR }}"
 
       - name: Set up micromamba
         uses: mamba-org/setup-micromamba@v1
         with:
           environment-file: conda-linux-64-dev.lock
-          environment-name: tauso
+          environment-name: mapgap
           cache-downloads: true
           cache-environment: true
-          cache-environment-key: ${{ runner.os }}-tauso-${{ hashFiles('conda-linux-64-dev.lock') }}
+          cache-environment-key: ${{ runner.os }}-mapgap-${{ hashFiles('conda-linux-64-dev.lock') }}
 
       # No uv cache here on purpose. It held ~1.9 GB and was duplicated per PR ref
       # (a run reads caches from the default branch but saves to refs/pull/N/merge),
       # which pushed the repo past the 10 GB cache quota and evicted the genome and
       # bowtie caches — a miss there costs ~15 minutes, far more than this saves.
-      - name: Install tauso
-        run: micromamba run -n tauso uv pip install -e ".[dev]"
+      - name: Install mapgap
+        run: micromamba run -n mapgap uv pip install -e ".[dev]"
 
       # Fail fast on import errors before the expensive data setup.
       - name: Collect tests (fail fast on import errors)
-        run: micromamba run -n tauso pytest --collect-only -q
+        run: micromamba run -n mapgap pytest --collect-only -q
 
       - name: Cache Genome Database
         id: cache-genome
         uses: actions/cache@v4
         with:
           path: |
-            ${{ env.TAUSO_DATA_DIR }}/GRCh38.gff3.db
-            ${{ env.TAUSO_DATA_DIR }}/GRCh38.gff3.db.success
-            ${{ env.TAUSO_DATA_DIR }}/GRCh38.gtf.db
-            ${{ env.TAUSO_DATA_DIR }}/GRCh38.gtf.db.success
-            ${{ env.TAUSO_DATA_DIR }}/GRCh38.fa
-            ${{ env.TAUSO_DATA_DIR }}/GRCh38.fa.fai
-            ${{ env.TAUSO_DATA_DIR }}/GRCh38.gtf.gz
-          key: ${{ runner.os }}-tauso.genome-GRCh38-v6
+            ${{ env.MAPGAP_DATA_DIR }}/GRCh38.gff3.db
+            ${{ env.MAPGAP_DATA_DIR }}/GRCh38.gff3.db.success
+            ${{ env.MAPGAP_DATA_DIR }}/GRCh38.gtf.db
+            ${{ env.MAPGAP_DATA_DIR }}/GRCh38.gtf.db.success
+            ${{ env.MAPGAP_DATA_DIR }}/GRCh38.fa
+            ${{ env.MAPGAP_DATA_DIR }}/GRCh38.fa.fai
+            ${{ env.MAPGAP_DATA_DIR }}/GRCh38.gtf.gz
+          key: ${{ runner.os }}-mapgap.genome-GRCh38-v6
 
       # The coordinate-only locus pickle that `setup-genome` builds from the gff db.
       # Its own cache, keyed on the module that defines the pickle layout and
@@ -133,17 +133,17 @@ jobs:
       - name: Cache locus pickle
         uses: actions/cache@v4
         with:
-          path: ${{ env.TAUSO_DATA_DIR }}/GRCh38.locus.*.pkl
-          key: ${{ runner.os }}-tauso.locus-${{ hashFiles('src/tauso/genome/read_human_genome.py') }}
+          path: ${{ env.MAPGAP_DATA_DIR }}/GRCh38.locus.*.pkl
+          key: ${{ runner.os }}-mapgap.locus-${{ hashFiles('src/mapgap/genome/read_human_genome.py') }}
 
       - name: Install genome
-        run: tauso setup-genome
+        run: mapgap setup-genome
 
       - name: Cache and Setup Bowtie
         uses: ./.github/actions/setup-bowtie-cached
         with:
           os: ${{ runner.os }}
-          data_dir: ${{ env.TAUSO_DATA_DIR }}
+          data_dir: ${{ env.MAPGAP_DATA_DIR }}
 
       # Only the immutable Zenodo download is cached, not the tables derived from it: those are
       # rebuilt from repo code (split, gene corrections, indexing) in seconds, and caching them
@@ -160,67 +160,67 @@ jobs:
       - name: Cache mRNA Half Life
         uses: actions/cache@v4
         with:
-          path: ${{ env.TAUSO_DATA_DIR }}/mrna_half_life.parquet
+          path: ${{ env.MAPGAP_DATA_DIR }}/mrna_half_life.parquet
           key: mrna-halflife-v3
 
       - name: Setup mRNA half life
-        run: tauso setup-mrna-halflife
+        run: mapgap setup-mrna-halflife
 
       - name: Cache ATtRACT RBP data
         uses: actions/cache@v4
         with:
-          path: ${{ env.TAUSO_DATA_DIR }}/attract
+          path: ${{ env.MAPGAP_DATA_DIR }}/attract
           key: attract-zenodo-20366079
 
       - name: Setup ATtRACT RBP data
-        run: tauso setup-attract
+        run: mapgap setup-attract
 
       - name: Cache DepMap Data
         id: cache-depmap
         uses: actions/cache@v4
         with:
           path: |
-            ${{ env.TAUSO_DATA_DIR }}/Model.csv
-            ${{ env.TAUSO_DATA_DIR }}/OmicsProfiles.csv
-            ${{ env.TAUSO_DATA_DIR }}/OmicsExpressionTPMLogp1HumanAllGenesStranded_parts
-            ${{ env.TAUSO_DATA_DIR }}/OmicsExpressionTPMLogp1HumanAllGenesStranded_parts.sha256
-            ${{ env.TAUSO_DATA_DIR }}/processed_expression
+            ${{ env.MAPGAP_DATA_DIR }}/Model.csv
+            ${{ env.MAPGAP_DATA_DIR }}/OmicsProfiles.csv
+            ${{ env.MAPGAP_DATA_DIR }}/OmicsExpressionTPMLogp1HumanAllGenesStranded_parts
+            ${{ env.MAPGAP_DATA_DIR }}/OmicsExpressionTPMLogp1HumanAllGenesStranded_parts.sha256
+            ${{ env.MAPGAP_DATA_DIR }}/processed_expression
           key: depmap-25Q3-v6
 
       - name: Setup DepMap
-        run: tauso setup-depmap
+        run: mapgap setup-depmap
 
       - name: Cache human tGCN
         uses: actions/cache@v4
         with:
-          path: ${{ env.TAUSO_DATA_DIR }}/human_tgcn_hsapi38.csv
+          path: ${{ env.MAPGAP_DATA_DIR }}/human_tgcn_hsapi38.csv
           key: human-tgcn-hsapi38-v1
 
       - name: Cache cohort transcript expression
         uses: actions/cache@v4
         with:
-          path: ${{ env.TAUSO_DATA_DIR }}/processed_transcript_expression
+          path: ${{ env.MAPGAP_DATA_DIR }}/processed_transcript_expression
           key: transcript-expression-25Q3-v1
 
       - name: Build cell context (default cohort + expression + CAI weights + tGCN)
-        run: tauso build-cell-context
+        run: mapgap build-cell-context
 
       # build-cell-context has already built this; the command finds its sentinel and returns.
       # It stays because it reports missing inputs on stdout and still exits 0, so the assert
       # is what stops a silent failure from putting the transcript tests back to skipping.
       - name: Build cohort transcript expression
         run: |
-          tauso build-cohort-transcript-expression
-          test -d "$TAUSO_DATA_DIR/processed_transcript_expression"
+          mapgap build-cohort-transcript-expression
+          test -d "$MAPGAP_DATA_DIR/processed_transcript_expression"
 
       - name: Cache rRNA reference
         uses: actions/cache@v4
         with:
-          path: ${{ env.TAUSO_DATA_DIR }}/rrna_reference.fa
+          path: ${{ env.MAPGAP_DATA_DIR }}/rrna_reference.fa
           key: rrna-reference-21071791
 
       - name: Setup rRNA reference (off-target)
-        run: tauso setup-rrna
+        run: mapgap setup-rrna
 
       # Keyed on the registry, so the cache follows the model it holds. A key naming one model
       # while the registry names another restores the wrong file, never saves the right one,
@@ -228,11 +228,11 @@ jobs:
       - name: Cache model
         uses: actions/cache@v4
         with:
-          path: ${{ env.TAUSO_DATA_DIR }}/models
-          key: tauso-model-${{ hashFiles('src/tauso/inference/model/models.json') }}
+          path: ${{ env.MAPGAP_DATA_DIR }}/models
+          key: mapgap-model-${{ hashFiles('src/mapgap/inference/model/models.json') }}
 
-      - name: Setup model (tauso_score)
-        run: tauso setup-model
+      - name: Setup model (mapgap_score)
+        run: mapgap setup-model
 
       - name: Run tests
         # -n 2 with --dist loadfile: every test in a file goes to the same worker, so
@@ -250,6 +250,6 @@ jobs:
         # --timeout names a test that stops making progress, rather than the job dying
         # partway with nothing in the log to say which one.
         run: >-
-          micromamba run -n tauso pytest -q --durations=15 -n 2 --dist loadfile --n-jobs 2
+          micromamba run -n mapgap pytest -q --durations=15 -n 2 --dist loadfile --n-jobs 2
           --timeout=600 --timeout-method=thread
           -o log_cli=false -o log_level=DEBUG

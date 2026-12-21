@@ -29,7 +29,7 @@ from matplotlib.patches import Patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from notebooks.models import common
 
-from tauso.inference.scoring import DEFAULT_VERSION, load_model
+from mapgap.inference.scoring import DEFAULT_VERSION, load_model
 
 # Families follow the feature table published with the article; ASO:RNA shape is the duplex
 # geometry block, which that table predates.

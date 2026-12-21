@@ -1,6 +1,6 @@
 import pytest
 
-from tauso.populate.populate_regional_composition import populate_regional_composition_features
+from mapgap.populate.populate_regional_composition import populate_regional_composition_features
 
 
 @pytest.mark.parametrize("mini_sampled_data", [2000], indirect=True)

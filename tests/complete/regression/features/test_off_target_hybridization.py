@@ -1,15 +1,15 @@
 import pytest
 from tests.complete.conftest import get_n_jobs
 
-from tauso.features.hybridization.off_target.add_off_target_feat import AggregationMethod
-from tauso.features.hybridization.off_target.off_target_specific_gene import (
+from mapgap.features.hybridization.off_target.add_off_target_feat import AggregationMethod
+from mapgap.features.hybridization.off_target.off_target_specific_gene import (
     off_target_single_gene_hybridization,
     on_target_total_hybridization,
 )
-from tauso.features.hybridization.off_target.on_target_multiplicity import (
+from mapgap.features.hybridization.off_target.on_target_multiplicity import (
     on_target_log_number_of_sites,
 )
-from tauso.populate.populate_off_target import (
+from mapgap.populate.populate_off_target import (
     populate_off_target_general,
     populate_off_target_specific,
 )
@@ -54,7 +54,7 @@ def test_off_target_single_regression(mini_structure_data, gene_to_data_full, da
 @pytest.mark.parametrize("mini_structure_data", [1000], indirect=True)
 def test_off_target_single_rrna_regression(mini_structure_data, dataframe_regression):
     """rRNA off-target features + aggregated total across the shipped cutoffs."""
-    from tauso.features.hybridization.off_target.rrna_targets import RRNA_ACCESSIONS, get_rrna_loci
+    from mapgap.features.hybridization.off_target.rrna_targets import RRNA_ACCESSIONS, get_rrna_loci
 
     try:
         rrna_loci = get_rrna_loci()

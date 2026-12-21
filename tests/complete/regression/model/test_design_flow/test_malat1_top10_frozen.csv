@@ -1,4 +1,4 @@
-,rank,gene,aso_sequence,length,target_start,target_region,tauso_score_v1
+,rank,gene,aso_sequence,length,target_start,target_region,mapgap_score_v1
 0,1,MALAT1,GCCACTTCCTTTGCTCTGCA,20,4637,exon,18.096431732177734
 1,2,MALAT1,TCTCATTTATTTCGGCTTCT,20,5346,exon,16.751886367797852
 2,3,MALAT1,CCTTAGTTGGCATCAAGGCA,20,5762,exon,16.220769882202148

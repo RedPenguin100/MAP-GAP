@@ -6,8 +6,8 @@ codon at [100, 103) and a stop codon at [200, 203), whose midpoints are 101.5 an
 import numpy as np
 import pytest
 
-from tauso.genome.LocusInfo import LocusInfo, StrandType
-from tauso.populate.populate_structure import _init_outputs, assign_distance_to_special_codons
+from mapgap.genome.LocusInfo import LocusInfo, StrandType
+from mapgap.populate.populate_structure import _init_outputs, assign_distance_to_special_codons
 
 START, STOP = (100, 103), (200, 203)
 START_MID, STOP_MID = 101.5, 201.5

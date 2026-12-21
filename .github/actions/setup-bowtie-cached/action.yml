@@ -7,7 +7,7 @@ inputs:
     description: 'The operating system (used for the cache key)'
     required: true
   data_dir:
-    description: 'The path to the tauso data directory'
+    description: 'The path to the MAP-GAP data directory'
     required: true
 
 runs:
@@ -18,17 +18,17 @@ runs:
       uses: actions/cache/restore@v4
       with:
         path: ${{ inputs.data_dir }}/GRCh38_bowtie_index
-        key: ${{ inputs.os }}-tauso.bowtie-GRCh38-v3
+        key: ${{ inputs.os }}-mapgap.bowtie-GRCh38-v3
 
     - name: Setup Bowtie
       if: steps.cache-bowtie-restore.outputs.cache-hit != 'true'
       # In composite actions, you MUST specify the shell for run commands
       shell: bash -el {0}
-      run: tauso setup-bowtie -t 4 --mem-per-thread 2048
+      run: mapgap setup-bowtie -t 4 --mem-per-thread 2048
 
     - name: Save Bowtie Index Cache
       if: steps.cache-bowtie-restore.outputs.cache-hit != 'true'
       uses: actions/cache/save@v4
       with:
         path: ${{ inputs.data_dir }}/GRCh38_bowtie_index
-        key: ${{ inputs.os }}-tauso.bowtie-GRCh38-v3
+        key: ${{ inputs.os }}-mapgap.bowtie-GRCh38-v3

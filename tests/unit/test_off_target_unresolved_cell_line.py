@@ -13,8 +13,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from tauso.data.consts import CELL_LINE_DEPMAP
-from tauso.populate.populate_off_target import UNRESOLVED_CELL_LINE, populate_off_target_specific
+from mapgap.data.consts import CELL_LINE_DEPMAP
+from mapgap.populate.populate_off_target import UNRESOLVED_CELL_LINE, populate_off_target_specific
 
 
 def _frame(depmap_ids):

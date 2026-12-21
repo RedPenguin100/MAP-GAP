@@ -11,7 +11,7 @@ from notebooks.data_split.assign_cv_folds import (
     random_order_assignment,
 )
 
-from tauso.data.consts import CANONICAL_GENE_NAME
+from mapgap.data.consts import CANONICAL_GENE_NAME
 
 ROWS_PER_GENE = {"A": 40, "B": 30, "C": 25, "D": 20, "E": 15, "F": 10, "G": 8, "H": 5, "I": 3, "J": 2}
 

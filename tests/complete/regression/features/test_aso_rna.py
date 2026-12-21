@@ -1,6 +1,6 @@
 import pytest
 
-from tauso.populate.populate_aso_rna import populate_aso_rna_features
+from mapgap.populate.populate_aso_rna import populate_aso_rna_features
 
 
 @pytest.mark.parametrize("mini_sampled_data", [2000], indirect=True)

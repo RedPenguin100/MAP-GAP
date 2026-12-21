@@ -4,7 +4,7 @@ import pandas as pd
 import pytest
 from notebooks.models.utility import validate_chemistry_lengths
 
-from tauso.data.consts import ASO_SEQUENCE, CHEMICAL_PATTERN, PS_PATTERN
+from mapgap.data.consts import ASO_SEQUENCE, CHEMICAL_PATTERN, PS_PATTERN
 
 INDEX = "index_oligo"
 

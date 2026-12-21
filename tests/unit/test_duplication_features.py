@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from tauso.features.duplication_features import compute_duplications, distinct_matches
+from mapgap.features.duplication_features import compute_duplications, distinct_matches
 
 TARGET = "ACGUACGUACGUACGU"  # 16 nt
 

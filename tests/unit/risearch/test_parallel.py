@@ -4,7 +4,7 @@ import time
 
 import pytest
 
-from tauso.features.hybridization.off_target.parallel import run_tasks_parallel
+from mapgap.features.hybridization.off_target.parallel import run_tasks_parallel
 
 
 def double(x):

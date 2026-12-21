@@ -8,14 +8,14 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from tauso.features.regional_composition.regional_composition import (
+from mapgap.features.regional_composition.regional_composition import (
     DINUCLEOTIDES,
     FEATURE_NAMES,
     REGIONS,
     calculate_regional_composition,
     step_regions,
 )
-from tauso.populate.populate_regional_composition import (
+from mapgap.populate.populate_regional_composition import (
     populate_regional_composition_features,
     regional_composition_feature_name,
     regional_composition_feature_names,

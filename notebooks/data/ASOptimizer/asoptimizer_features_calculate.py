@@ -14,7 +14,7 @@ import pandas as pd
 from notebooks.data.ASOptimizer.consts import PROCESSED_CSV
 from notebooks.data.ASOptimizer.utility import standardize_asoptimizer_data
 
-from tauso.populate.calculators.calculator import Calculator
+from mapgap.populate.calculators.calculator import Calculator
 
 logger = logging.getLogger(__name__)
 

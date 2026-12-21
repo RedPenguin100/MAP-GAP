@@ -10,8 +10,8 @@ model's, not the ones that selected them. The predictions that predate the assay
 | | |
 |---|---|
 | model | `tauso_score_v1_clean_exp_med.json`, md5 `0f0364451aebbaff98115a8367510694` |
-| deposit | registered in `src/tauso/inference/model/models.json`; not yet on a public deposit |
-| features | 679, `src/tauso/inference/model/tauso_score_v1.features.txt` |
+| deposit | registered in `src/mapgap/inference/model/models.json`; not yet on a public deposit |
+| features | 679, `src/mapgap/inference/model/tauso_score_v1.features.txt` |
 | candidates | DIAPH3 pre-mRNA tiled into 20-mers, introns included: 498,327 rows, 489,337 unique sequences |
 | tiling | `notebooks/prediction/design_DIAPH3.py`; the 670-feature tilings are at Zenodo record 22693356 |
 | context | OVCAR-8 (ACH-000696), lipofection, 100 nM |

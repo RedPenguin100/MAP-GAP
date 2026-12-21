@@ -2,8 +2,8 @@ import pandas as pd
 import pytest
 from click.testing import CliRunner
 
-from tauso.cli import main
-from tauso.off_target.search import (
+from mapgap.cli import main
+from mapgap.off_target.search import (
     annotate_hits,
     run_bowtie_search,
 )
@@ -14,7 +14,7 @@ def test_mipomersen_real_search(tmp_path):
     """
     Integration Test: Runs Mipomersen (RNA) against the real local genome.
 
-    Requires: 'tauso setup-genome' to have been run previously.
+    Requires: 'mapgap setup-genome' to have been run previously.
     Verifies:
         1. RNA (U) -> DNA (T) normalization occurs.
         2. The biological target (APOB on chr2) is found.

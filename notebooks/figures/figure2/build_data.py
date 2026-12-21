@@ -28,9 +28,9 @@ REPO = HERE.parents[2]
 sys.path.insert(0, str(REPO))
 from notebooks.models import common  # noqa: E402
 
-from tauso.data.consts import CANONICAL_GENE_NAME, CELL_LINE, CHEMICAL_PATTERN, INHIBITION_PERCENT  # noqa: E402
-from tauso.data.data import get_data_dir  # noqa: E402
-from tauso.inference.scoring import load_model  # noqa: E402
+from mapgap.data.consts import CANONICAL_GENE_NAME, CELL_LINE, CHEMICAL_PATTERN, INHIBITION_PERCENT  # noqa: E402
+from mapgap.data.data import get_data_dir  # noqa: E402
+from mapgap.inference.scoring import load_model  # noqa: E402
 
 DATA = HERE / "data"
 IDX, CID = "index_oligo", "custom_id"

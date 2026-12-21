@@ -4,8 +4,8 @@ import pandas as pd
 from notebooks.consts import OLIGO_CSV_INDEXED
 from notebooks.notebook_utils import get_unique_genes
 from notebooks.preprocessing import process_oligo_data_rename
-from tauso.data.consts import CANONICAL_GENE_NAME
-from tauso.genome.read_human_genome import get_locus_to_data_dict
+from mapgap.data.consts import CANONICAL_GENE_NAME
+from mapgap.genome.read_human_genome import get_locus_to_data_dict
 
 
 def load_indexed():

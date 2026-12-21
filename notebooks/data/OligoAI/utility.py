@@ -3,7 +3,7 @@ import pandas as pd
 from notebooks.data.OligoAI.parse_chemistry import assign_chemistry
 from notebooks.data.utility import standardize_cell_line
 from notebooks.preprocessing import process_oligo_data_rename
-from tauso.data.consts import INHIBITION_PERCENT
+from mapgap.data.consts import INHIBITION_PERCENT
 
 
 def standardize_oligo_ai_data(df: pd.DataFrame) -> pd.DataFrame:

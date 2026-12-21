@@ -14,8 +14,8 @@ import numpy as np
 import pytest
 import ViennaRNA as RNA
 
-from tauso.features.fold._vienna_internal import window_mfe
-from tauso.features.fold.vienna_fold import (
+from mapgap.features.fold._vienna_internal import window_mfe
+from mapgap.features.fold.vienna_fold import (
     SharedFold,
     calculate_avg_mfe,
     calculate_avg_mfe_per_setting,

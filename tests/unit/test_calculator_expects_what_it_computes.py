@@ -10,8 +10,8 @@ from pathlib import Path
 
 import pytest
 
-CALCULATOR = Path(__file__).resolve().parents[2] / "src/tauso/populate/calculators/calculator.py"
-POPULATE_STRUCTURE = Path(__file__).resolve().parents[2] / "src/tauso/populate/populate_structure.py"
+CALCULATOR = Path(__file__).resolve().parents[2] / "src/mapgap/populate/calculators/calculator.py"
+POPULATE_STRUCTURE = Path(__file__).resolve().parents[2] / "src/mapgap/populate/populate_structure.py"
 
 
 def _expected_names_of_step(step):

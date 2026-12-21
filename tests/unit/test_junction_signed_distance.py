@@ -7,8 +7,8 @@ puts junctions at 100 and 200.
 import numpy as np
 import pytest
 
-from tauso.genome.LocusInfo import LocusInfo, StrandType
-from tauso.populate.populate_structure import (
+from mapgap.genome.LocusInfo import LocusInfo, StrandType
+from mapgap.populate.populate_structure import (
     _init_outputs,
     assign_canonical_splice_junction_distances,
 )

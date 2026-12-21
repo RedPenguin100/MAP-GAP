@@ -2,7 +2,7 @@
 
 These columns come straight from the ASOptimizer source CSVs and do not follow
 TAUSO's canonical naming, so every column constant is suffixed ``_ASOPT`` to avoid
-colliding with the canonical names in ``tauso.data.consts`` (e.g. ``Cell_line`` here
+colliding with the canonical names in ``mapgap.data.consts`` (e.g. ``Cell_line`` here
 vs ``cell_line`` there). The cleaning pipeline in ``data_cleanup.py`` reads the raw
 CSV with these names and writes out canonical TAUSO columns.
 

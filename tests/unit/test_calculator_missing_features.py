@@ -1,8 +1,8 @@
 import pandas as pd
 import pytest
 
-from tauso.data.consts import CANONICAL_GENE_NAME
-from tauso.populate.calculators.calculator import Calculator
+from mapgap.data.consts import CANONICAL_GENE_NAME
+from mapgap.populate.calculators.calculator import Calculator
 
 
 @pytest.fixture

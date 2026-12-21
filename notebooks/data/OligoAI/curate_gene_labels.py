@@ -15,7 +15,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from notebooks.consts import ORIGINAL_OLIGO_CSV_RAW
 from notebooks.data.OligoAI.gene_corrections import MANUAL_CANONICAL_MAPPING
-from tauso.off_target.search import find_all_gene_off_targets_bulk_sequences
+from mapgap.off_target.search import find_all_gene_off_targets_bulk_sequences
 
 
 def alignment_stats(input_csv=ORIGINAL_OLIGO_CSV_RAW, genome="GRCh38", threads=16):

@@ -3,15 +3,15 @@ import pandas as pd
 import pytest
 from tests.complete.conftest import get_n_jobs
 
-from tauso.features.hybridization.off_target.add_off_target_feat import AggregationMethod
-from tauso.features.hybridization.off_target.off_target_specific_gene import (
+from mapgap.features.hybridization.off_target.add_off_target_feat import AggregationMethod
+from mapgap.features.hybridization.off_target.off_target_specific_gene import (
     add_on_target_site_features,
     on_target_total_hybridization,
 )
-from tauso.features.hybridization.off_target.on_target_multiplicity import (
+from mapgap.features.hybridization.off_target.on_target_multiplicity import (
     on_target_log_number_of_sites,
 )
-from tauso.populate.populate_off_target import (
+from mapgap.populate.populate_off_target import (
     populate_off_target_general,
     populate_off_target_specific,
 )

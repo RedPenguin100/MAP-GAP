@@ -1,7 +1,7 @@
 """Generate v15 features for MALAT1 ASOs and rank them for A549 / Lipofection / 100 nM.
 
 MALAT1 is a nuclear lncRNA; its sequence is looked up from the genome cache (no CDS, so the
-target region is `unknown`). design_asos tiles it into 20-mers, runs the tauso feature pipeline
+target region is `unknown`). design_asos tiles it into 20-mers, runs the MAP-GAP feature pipeline
 (calculate_features), scores with the bundled model, and returns the candidates ranked best-first.
 Each candidate also gets genome-wide off-target match counts (0/1/2 mismatches, on-target MALAT1
 locus excluded) and a liability block (off-target burden, rRNA binding, RNase-H1 fit, tox flags).
@@ -15,10 +15,10 @@ from pathlib import Path
 
 import pandas as pd
 
-from tauso.aso_generation import Transfection, default_config, design_asos, tox_details, summarize_design
-from tauso.data.data import get_paths
-from tauso.genome.read_human_genome import get_locus_to_data_dict
-from tauso.off_target.search import count_offtarget_matches_bulk
+from mapgap.aso_generation import Transfection, default_config, design_asos, tox_details, summarize_design
+from mapgap.data.data import get_paths
+from mapgap.genome.read_human_genome import get_locus_to_data_dict
+from mapgap.off_target.search import count_offtarget_matches_bulk
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "output" / "MALAT1_A549_lipo"

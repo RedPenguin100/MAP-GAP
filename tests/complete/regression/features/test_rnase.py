@@ -3,7 +3,7 @@ from notebooks.data.OligoAI.parse_chemistry import (
     assign_chemistry,
 )
 
-from tauso.populate.populate_rnase import populate_rnase_features
+from mapgap.populate.populate_rnase import populate_rnase_features
 
 
 @pytest.fixture(scope="module")

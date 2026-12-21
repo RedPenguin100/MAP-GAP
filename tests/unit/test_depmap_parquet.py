@@ -6,10 +6,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from tauso import cli
-from tauso.cli_utils import sha256_file
-from tauso.expression import depmap_parquet
-from tauso.expression.depmap_parquet import (
+from mapgap import cli
+from mapgap.cli_utils import sha256_file
+from mapgap.expression import depmap_parquet
+from mapgap.expression.depmap_parquet import (
     csv_to_parquet,
     expression_columns,
     iter_cell_lines,
@@ -20,7 +20,7 @@ from tauso.expression.depmap_parquet import (
     save_parquet_sha256,
     saved_parquet_sha256,
 )
-from tauso.expression.general import get_general_expression_of_genes
+from mapgap.expression.general import get_general_expression_of_genes
 
 HEADER = ",SequencingID,ModelID,IsDefaultEntryForModel,ModelConditionID,IsDefaultEntryForMC"
 PROFILES = [

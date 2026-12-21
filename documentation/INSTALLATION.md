@@ -1,6 +1,6 @@
 # Installing MAP-GAP
 
-MAP-GAP is distributed as a conda/pip package (CLI installed as both `mapgap` and `tauso`; internal Python import remains `tauso` for `v1.0.0` compatibility). Which environment you build depends on what you intend to do:
+MAP-GAP is distributed as a conda/pip package (`mapgap`). Which environment you build depends on what you intend to do:
 
 - **Develop and run the models** — the full environment with development and analysis tooling. What most contributors want.
 - **Use and generate ASOs** — a minimal runtime environment.
@@ -27,17 +27,17 @@ sudo yum install gcc gcc-c++ zlib-devel
 
 ## Develop and run the models
 
-`environment-dev.yml` builds the conda environment (`tauso`) and installs MAP-GAP in editable mode with the `[dev]` extras in a single step. Resolving and downloading the full dependency set takes several minutes, and longer on a cold conda cache.
+`environment-dev.yml` builds the conda environment (`mapgap`) and installs MAP-GAP in editable mode with the `[dev]` extras in a single step. Resolving and downloading the full dependency set takes several minutes, and longer on a cold conda cache.
 
 ```bash
 mamba env create -f environment-dev.yml
-mamba activate tauso
+mamba activate mapgap
 ```
 
 Verify:
 
 ```bash
-python -c "import tauso; print(tauso.__file__)"
+python -c "import mapgap; print(mapgap.__file__)"
 mapgap --help
 pytest --version
 ```
@@ -48,7 +48,7 @@ For the library at run time only, build the minimal environment and install MAP-
 
 ```bash
 mamba env create -f environment.yml
-mamba activate tauso
+mamba activate mapgap
 pip install -e .
 ```
 
@@ -59,8 +59,8 @@ The development extras can be added later with `pip install -e ".[dev]"`.
 The lock file pins exact package versions (with hashes) so the environment can be rebuilt identically — for example, years later from a paper's reported commit. The lock files are Linux-only; macOS needs its own.
 
 ```bash
-mamba create -n tauso --file conda-linux-64-dev.lock
-mamba activate tauso
+mamba create -n mapgap --file conda-linux-64-dev.lock
+mamba activate mapgap
 pip install -e ".[dev]"
 ```
 
@@ -72,14 +72,14 @@ The `[dev]` optional dependencies add the test suite and the analysis/plotting s
 
 ## Choosing a data directory
 
-MAP-GAP stores downloaded genomes and datasets in `~/.local/share/mapgap` by default (automatically reusing an existing `~/.local/share/tauso` directory if present). A full setup is on the order of 10–12 GB (see [Data Setup](DATA_SETUP.md)), so decide where this should live **before** the first `mapgap setup-all` — otherwise it populates the default location. To put it elsewhere, set `MAPGAP_DATA_DIR` (`TAUSO_DATA_DIR` is also honored as a fallback).
+MAP-GAP stores downloaded genomes and datasets in `~/.local/share/mapgap` by default. A full setup is on the order of 10–12 GB (see [Data Setup](DATA_SETUP.md)), so decide where this should live **before** the first `mapgap setup-all` — otherwise it populates the default location. To put it elsewhere, set `MAPGAP_DATA_DIR`.
 
 Per environment (scoped to the conda environment, persists across sessions):
 
 ```bash
-mamba activate tauso
+mamba activate mapgap
 mamba env config vars set MAPGAP_DATA_DIR=/path/to/your/data
-mamba deactivate && mamba activate tauso        # reactivate to apply
+mamba deactivate && mamba activate mapgap        # reactivate to apply
 ```
 
 Shell-wide:
@@ -91,7 +91,7 @@ echo 'export MAPGAP_DATA_DIR=/path/to/your/data' >> ~/.bashrc   # or ~/.zshrc
 Confirm the active location:
 
 ```bash
-python -c "from tauso.data.data import get_data_dir; print(get_data_dir())"
+python -c "from mapgap.data.data import get_data_dir; print(get_data_dir())"
 ```
 
 ## Next

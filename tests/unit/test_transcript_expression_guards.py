@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from tauso.cli_utils import file_matches_hash
+from mapgap.cli_utils import file_matches_hash
 
 TRUNCATED = "col_a,col_b\n1,2\n"
 

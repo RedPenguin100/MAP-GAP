@@ -5,7 +5,7 @@ import pandas as pd
 from notebooks.consts import OLIGO_CSV_PROCESSED_AVERAGED
 from notebooks.features.feature_extraction import load_all_features
 
-from tauso.data.consts import (
+from mapgap.data.consts import (
     ASO_SEQUENCE,
     CANONICAL_GENE_NAME,
     CELL_LINE,
@@ -14,7 +14,7 @@ from tauso.data.consts import (
     PS_PATTERN,
     VOLUME_NM,
 )
-from tauso.timer import Timer
+from mapgap.timer import Timer
 
 logger = logging.getLogger(__name__)
 
@@ -201,6 +201,6 @@ def load_and_validate_final_data(version="oligo", load_competition=False, split_
 
 
 if __name__ == "__main__":
-    from tauso.data.consts import *
+    from mapgap.data.consts import *
 
     final_data, features = load_and_validate_final_data(version="oligo")

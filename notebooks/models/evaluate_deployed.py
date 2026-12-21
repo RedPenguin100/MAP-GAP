@@ -14,7 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from notebooks.models import common
 
-from tauso.inference.scoring import DEFAULT_VERSION, MODEL_FILES, load_model
+from mapgap.inference.scoring import DEFAULT_VERSION, MODEL_FILES, load_model
 
 
 def main():
@@ -33,7 +33,7 @@ def main():
         "",
         *common.metric_table("TEST", {args.version: scores}),
     ]
-    common.write_report(lines, f"tauso_score_{args.version}_test_metrics.txt")
+    common.write_report(lines, f"mapgap_score_{args.version}_test_metrics.txt")
 
 
 if __name__ == "__main__":

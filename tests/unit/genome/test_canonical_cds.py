@@ -7,8 +7,8 @@ including a negative-strand end-to-end check (BRCA1 / ACTB / TP53 are minus-stra
 
 import pytest
 
-from tauso.genome.LocusInfo import CanonicalCds, StrandType, _coding_exon_intervals
-from tauso.genome.read_human_genome import get_locus_to_data_dict
+from mapgap.genome.LocusInfo import CanonicalCds, StrandType, _coding_exon_intervals
+from mapgap.genome.read_human_genome import get_locus_to_data_dict
 
 _START_CODONS = {"ATG", "AUG"}
 

@@ -26,15 +26,15 @@ from notebooks.data.ASOptimizer.utility import transfection_to_oligo
 from notebooks.data.OligoAI.parse_chemistry import transform_linkage_to_oligo, transform_pattern_to_oligo
 from notebooks.notebook_utils import get_unique_genes
 
-from tauso.data.consts import (
+from mapgap.data.consts import (
     BACKBONE_MODS,
     CANONICAL_GENE_NAME,
     INHIBITION_PERCENT,
     STRUCTURE_SENSE_START,
     SUGAR_MODS,
 )
-from tauso.genome.read_human_genome import get_locus_to_data_dict
-from tauso.util import get_antisense_rna
+from mapgap.genome.read_human_genome import get_locus_to_data_dict
+from mapgap.util import get_antisense_rna
 
 logger = logging.getLogger(__name__)
 

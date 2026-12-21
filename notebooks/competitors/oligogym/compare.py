@@ -1,7 +1,7 @@
-"""One table: the OligoGym baselines and the shipped TAUSO model on the same held-out test rows.
+"""One table: the OligoGym baselines and the shipped MAP-GAP model on the same held-out test rows.
 
-Reads what `run_baselines.py` and `score_tauso.py` wrote and prints them ranked by within-experiment
-Spearman, with the gap to TAUSO alongside each baseline.
+Reads what `run_baselines.py` and `score_mapgap.py` wrote and prints them ranked by within-experiment
+Spearman, with the gap to MAP-GAP alongside each baseline.
 
 Run:  python notebooks/competitors/oligogym/compare.py
 """
@@ -27,14 +27,14 @@ def main():
             if "error" not in entry or key not in baselines:
                 baselines[key] = entry
 
-    # Reference rows: the shipped TAUSO model, and OligoAI as the published middle rung.
+    # Reference rows: the shipped MAP-GAP model, and OligoAI as the published middle rung.
     references = []
-    for name in ("tauso_reference.json", "competitors_reference.json"):
+    for name in ("mapgap_reference.json", "competitors_reference.json"):
         path = RESULTS_DIR / name
         if path.exists():
             references.extend(json.loads(path.read_text()))
     if not references:
-        raise SystemExit("no reference rows; run score_tauso.py / score_competitors.py first")
+        raise SystemExit("no reference rows; run score_mapgap.py / score_competitors.py first")
 
     rows = [(entry["model"], entry, entry["kind"]) for entry in references]
     for (featurizer, model, variant, extra), entry in baselines.items():
@@ -46,12 +46,12 @@ def main():
         rows.append((label, entry, kind))
     rows.sort(key=lambda row: -row[1]["exp_med"])
 
-    tauso_rows = [entry["exp_med"] for label, entry, _ in rows if label.startswith("tauso_score_")]
-    reference = tauso_rows[0] if tauso_rows else max(entry["exp_med"] for _, entry, _ in rows)
+    mapgap_rows = [entry["exp_med"] for label, entry, _ in rows if label.startswith("mapgap_score_")]
+    reference = mapgap_rows[0] if mapgap_rows else max(entry["exp_med"] for _, entry, _ in rows)
     width = max(len(label) for label, _, _ in rows) + 2
 
     lines = [
-        "OligoGym baselines vs the shipped TAUSO model -- held-out test of the frozen OligoAI split",
+        "OligoGym baselines vs the shipped MAP-GAP model -- held-out test of the frozen OligoAI split",
         f"test rows: {references[0]['test_rows']}",
         "",
         "exp_med / exp_mean: within-experiment (custom_id) Spearman, median and mean",
@@ -60,7 +60,7 @@ def main():
         "p5 / p10:           precision@5 / @10 within an experiment",
         "globP:              Pearson over all test rows at once",
         "",
-        " " * width + " ".join(f"{m:>9}" for m in METRICS) + "   vs TAUSO   features",
+        " " * width + " ".join(f"{m:>9}" for m in METRICS) + "   vs MAP-GAP   features",
     ]
     for label, scores, kind in rows:
         delta = scores["exp_med"] - reference

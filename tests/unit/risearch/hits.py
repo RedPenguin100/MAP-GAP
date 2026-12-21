@@ -7,7 +7,7 @@ want them all, so this is here rather than beside the code under test.
 import pandas as pd
 import pyrisearch_tauso
 
-from tauso.features.hybridization.off_target import (
+from mapgap.features.hybridization.off_target import (
     ASO_TARGET_MATRIX,
     EXTENSION_PENALTY,
 )

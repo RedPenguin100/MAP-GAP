@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from tauso.features.context.mrna_halflife import (
+from mapgap.features.context.mrna_halflife import (
     HALFLIFE_BASELINE_CONDITIONS,
     HALFLIFE_SPECIES,
     select_conditions,
