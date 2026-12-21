@@ -8,7 +8,7 @@ comparison. `COMPETITION` (notebooks/features/feature_extraction) is the list of
 Sanity floor: OligoAI is worth about 0.40 exp_med on this data. A value near zero means the
 `index_oligo` join misaligned, not that the tool is bad -- see the compare-to-oligoai notes.
 
-Run (needs the tauso package and TAUSO_DATA_DIR):
+Run (needs the mapgap package and MAPGAP_DATA_DIR):
   python notebooks/competitors/oligogym/score_competitors.py
 """
 

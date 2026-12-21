@@ -5,7 +5,7 @@ import os
 import pandas as pd
 import pyarrow.parquet as pq
 
-from tauso.populate.feature_cache import (
+from mapgap.populate.feature_cache import (
     FEATURE_CACHE_FILES,
     LOOSE_SHARD_SUBDIR,
     ZENODO_COMPETITION_SHARDS,

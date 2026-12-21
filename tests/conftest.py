@@ -3,7 +3,7 @@ import pickle
 
 import pytest
 
-from tauso.genome.read_human_genome import get_locus_to_data_dict
+from mapgap.genome.read_human_genome import get_locus_to_data_dict
 
 from .consts import TESTS_CACHE
 

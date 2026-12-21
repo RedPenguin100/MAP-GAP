@@ -14,8 +14,8 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from notebooks.consts import OLIGO_CSV_INDEXED, OLIGO_CSV_PROCESSED, OLIGO_CSV_PROCESSED_AVERAGED
 from notebooks.preprocessing import process_oligo_data, process_oligo_data_rename
-from tauso.data.consts import INHIBITION_PERCENT
-from tauso.populate.calculators.calculator import Calculator
+from mapgap.data.consts import INHIBITION_PERCENT
+from mapgap.populate.calculators.calculator import Calculator
 
 
 def main():

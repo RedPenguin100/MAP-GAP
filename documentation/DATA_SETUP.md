@@ -1,8 +1,8 @@
 # MAP-GAP Data Setup
 
-MAP-GAP computes its features from a genome, an off-target alignment index, and several omics datasets. These are downloaded and built locally with the `mapgap` CLI (also aliased as `tauso`) rather than shipped with the package. A complete setup is on the order of 10–12 GB and is dominated by downloading the genome and constructing the bowtie off-target index — there is no shortcut around either if you want off-target analysis.
+MAP-GAP computes its features from a genome, an off-target alignment index, and several omics datasets. These are downloaded and built locally with the `mapgap` CLI rather than shipped with the package. A complete setup is on the order of 10–12 GB and is dominated by downloading the genome and constructing the bowtie off-target index — there is no shortcut around either if you want off-target analysis.
 
-Install MAP-GAP first ([Installation](INSTALLATION.md)). Everything below writes to `MAPGAP_DATA_DIR` (falling back to `TAUSO_DATA_DIR`, default `~/.local/share/mapgap`); fix that location before you start — see [Choosing a data directory](INSTALLATION.md#choosing-a-data-directory).
+Install MAP-GAP first ([Installation](INSTALLATION.md)). Everything below writes to `MAPGAP_DATA_DIR` (default `~/.local/share/mapgap`); fix that location before you start — see [Choosing a data directory](INSTALLATION.md#choosing-a-data-directory).
 
 ## All at once
 
@@ -79,10 +79,10 @@ Downloads the trained MAP-GAP `v1.0.0` XGBoost booster from Zenodo (`10.5281/zen
 
 ```bash
 # Active data directory
-python -c "from tauso.data.data import get_data_dir; print(get_data_dir())"
+python -c "from mapgap.data.data import get_data_dir; print(get_data_dir())"
 
 # What has been downloaded
-ls -lh "$(python -c 'from tauso.data.data import get_data_dir; print(get_data_dir())')"
+ls -lh "$(python -c 'from mapgap.data.data import get_data_dir; print(get_data_dir())')"
 ```
 
 A complete GRCh38 setup contains, among others, `GRCh38.fa`, `GRCh38.gtf.db`, `GRCh38_bowtie_index/`, the DepMap Parquet files, the mRNA half-life and tGCN tables, `attract/`, the two ribo-seq bigWigs (`human_unselected_40S.RiboProElong.bw` + `human_unselected_80S.RiboCov.bw` — Wagner et al. 2020, HEK293T Sel-TCP-seq, GSE139131, mirrored at Zenodo 10.5281/zenodo.20435808), `processed_expression/`, `cell_cohort.json`, and `cai_weights.json`.

@@ -6,8 +6,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from tauso.data.consts import CANONICAL_GENE_NAME, CELL_LINE_DEPMAP
-from tauso.populate.populate_context import (
+from mapgap.data.consts import CANONICAL_GENE_NAME, CELL_LINE_DEPMAP
+from mapgap.populate.populate_context import (
     populate_special_gene_expression,
     populate_special_transcript_expression,
     populate_target_canonical_transcript,

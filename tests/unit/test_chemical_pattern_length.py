@@ -7,9 +7,9 @@ out of it may belong to a different residue. Scoring NaN hides that; the feature
 import numpy as np
 import pytest
 
-from tauso.common.modifications import check_pattern_length
-from tauso.features.hybridization.hybridization_features import get_dna_rna_dg_region
-from tauso.features.hybridization.md_weights import get_moe_md_contribution
+from mapgap.common.modifications import check_pattern_length
+from mapgap.features.hybridization.hybridization_features import get_dna_rna_dg_region
+from mapgap.features.hybridization.md_weights import get_moe_md_contribution
 
 MOE_GAPMER = "MMMMMddddddddddMMMMM"
 TWENTY_MER = "ACGTACGTACGTACGTACGT"

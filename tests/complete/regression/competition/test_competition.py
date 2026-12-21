@@ -8,12 +8,12 @@ Regenerate baselines locally where the tools exist:  pytest tests/complete/regre
 import pytest
 from tests.complete.regression.competition.competitor_tools import pfred_container_running, tool_missing
 
-from tauso.data.consts import ASO_SEQUENCE
+from mapgap.data.consts import ASO_SEQUENCE
 
 
 @pytest.mark.skipif(tool_missing("OligoWalk"), reason="OligoWalk (rnastructure) not on PATH")
 def test_oligowalk_regression(common_gene_sample, gene_to_data, dataframe_regression):
-    from tauso.features.competition.oligowalk_utils import populate_oligowalk
+    from mapgap.features.competition.oligowalk_utils import populate_oligowalk
 
     df, feats = populate_oligowalk(common_gene_sample.copy(), gene_to_data, num_workers=2)
     cols = ["index_oligo"] + [f for f in feats if f != "error"]

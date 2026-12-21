@@ -1,6 +1,6 @@
 import pytest
 
-from tauso.data.consts import (
+from mapgap.data.consts import (
     STRUCT_SENSE_IN_3UTR,
     STRUCT_SENSE_IN_5UTR,
     STRUCT_SENSE_IN_CDS,
@@ -47,8 +47,8 @@ from tauso.data.consts import (
     STRUCTURE_SENSE_START_NORM,
     STRUCTURE_SENSE_TYPE,
 )
-from tauso.populate.populate_structure import get_populated_df_with_structure_features
-from tauso.timer import Timer
+from mapgap.populate.populate_structure import get_populated_df_with_structure_features
+from mapgap.timer import Timer
 
 
 @pytest.fixture

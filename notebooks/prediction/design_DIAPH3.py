@@ -1,7 +1,7 @@
 """Generate features for DIAPH3 ASOs and rank them for OVCAR-8 / Lipofection / 100 nM.
 
 design_asos tiles DIAPH3's pre-mRNA -- the genome lookup returns the 498 kb span with introns,
-so intronic sites are tiled alongside exonic ones -- runs the tauso feature pipeline, scores with
+so intronic sites are tiled alongside exonic ones -- runs the MAP-GAP feature pipeline, scores with
 the bundled model, and returns the candidates ranked best-first. Each candidate also gets
 genome-wide off-target match counts (0/1/2 mismatches, the on-target DIAPH3 locus excluded) and a
 liability block (off-target burden, rRNA binding, RNase-H1 fit, tox flags).
@@ -20,10 +20,10 @@ from pathlib import Path
 
 import pandas as pd
 
-from tauso.aso_generation import Transfection, default_config, design_asos, summarize_design, tox_details
-from tauso.data.data import get_paths
-from tauso.genome.read_human_genome import get_locus_to_data_dict
-from tauso.off_target.search import count_offtarget_matches_bulk
+from mapgap.aso_generation import Transfection, default_config, design_asos, summarize_design, tox_details
+from mapgap.data.data import get_paths
+from mapgap.genome.read_human_genome import get_locus_to_data_dict
+from mapgap.off_target.search import count_offtarget_matches_bulk
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "output" / "DIAPH3_ovcar8_lipo"

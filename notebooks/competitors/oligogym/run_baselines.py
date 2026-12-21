@@ -30,7 +30,7 @@ sys.path[:0] = [str(HERE), str(REPO_ROOT), str(REPO_ROOT / "src")]
 from helm_bridge import add_helm_column  # noqa: E402
 from notebooks.models import common  # noqa: E402
 
-from tauso.data.consts import (  # noqa: E402
+from mapgap.data.consts import (  # noqa: E402
     ASO_SEQUENCE,
     CANONICAL_GENE_NAME,
     CELL_LINE,

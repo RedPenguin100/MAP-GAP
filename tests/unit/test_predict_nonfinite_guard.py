@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from tauso.inference import DEFAULT_VERSION, load_finite_features, load_model, predict
+from mapgap.inference import DEFAULT_VERSION, load_finite_features, load_model, predict
 
 
 @pytest.fixture(scope="module")

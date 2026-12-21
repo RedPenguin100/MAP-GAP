@@ -12,8 +12,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from tauso.data.consts import CANONICAL_GENE_NAME, CHEMICAL_PATTERN, PS_PATTERN
-from tauso.populate.calculators.calculator import Calculator
+from mapgap.data.consts import CANONICAL_GENE_NAME, CHEMICAL_PATTERN, PS_PATTERN
+from mapgap.populate.calculators.calculator import Calculator
 
 # calculate_oligowalk has no missing-features check by design (it always recomputes) and
 # shells out to the OligoWalk binary, so it cannot be driven this way.

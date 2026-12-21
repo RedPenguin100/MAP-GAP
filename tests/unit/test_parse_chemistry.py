@@ -34,7 +34,7 @@ def test_supported_chemistries_are_unchanged(mods, pattern, label):
 
 
 @pytest.mark.parametrize("other", ["OME", "F"])
-def test_a_sugar_tauso_does_not_model_makes_it_a_mixmer(other):
+def test_a_sugar_mapgap_does_not_model_makes_it_a_mixmer(other):
     """2'-OMe and 2'-F are real chemistries, not gapmer sugars. They must not be mistaken for
     a plain cEt gapmer — the label is what excludes the row upstream."""
     mods = ["CET", "CET", "CET", "DNA", other] + ["DNA"] * 9 + ["CET", "CET", "CET"]

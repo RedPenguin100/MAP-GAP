@@ -31,7 +31,7 @@ from notebooks.data.ASOptimizer.consts import (
     VOLUME_ASOPT,
 )
 
-from tauso.data.consts import (
+from mapgap.data.consts import (
     CANONICAL_GENE_NAME,
     CELL_LINE_DEPMAP,
     CELL_LINE_ORGANISM,

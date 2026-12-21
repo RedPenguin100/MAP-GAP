@@ -2,7 +2,7 @@
 
 import pytest
 
-from tauso.common.modifications import to_idt_notation
+from mapgap.common.modifications import to_idt_notation
 
 
 def test_ps_dna_full_backbone():

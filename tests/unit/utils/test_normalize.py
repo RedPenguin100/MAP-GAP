@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from tauso.util import _norm_rna_to_dna, _to_str_seq, normalize_dna
+from mapgap.util import _norm_rna_to_dna, _to_str_seq, normalize_dna
 
 
 @pytest.mark.parametrize(

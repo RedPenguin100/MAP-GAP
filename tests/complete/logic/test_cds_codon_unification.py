@@ -9,7 +9,7 @@ must agree on which ASOs sit in the coding region; these tests pin that agreemen
 import pandas as pd
 import pytest
 
-from tauso.data.consts import STRUCT_SENSE_IN_CDS
+from mapgap.data.consts import STRUCT_SENSE_IN_CDS
 
 LOCAL_COLS = [f"local_coding_region_around_ASO_{f}" for f in (20, 40, 70)]
 

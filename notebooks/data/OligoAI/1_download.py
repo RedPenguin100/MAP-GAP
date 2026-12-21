@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from notebooks.consts import ORIGINAL_OLIGO_CSV_RAW
-from tauso.cli_utils import download_with_progress, file_matches_hash, verify_hash_or_exit
+from mapgap.cli_utils import download_with_progress, file_matches_hash, verify_hash_or_exit
 
 ZENODO_RECORD = "20794660"
 ZENODO_URL = (

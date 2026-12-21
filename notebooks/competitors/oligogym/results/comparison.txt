@@ -1,4 +1,4 @@
-OligoGym baselines vs the shipped TAUSO model -- held-out test of the frozen OligoAI split
+OligoGym baselines vs the shipped MAP-GAP model -- held-out test of the frozen OligoAI split
 test rows: 21682
 
 exp_med / exp_mean: within-experiment (custom_id) Spearman, median and mean
@@ -7,8 +7,8 @@ top5:               mean actual inhibition of the top 5% predicted, median over 
 p5 / p10:           precision@5 / @10 within an experiment
 globP:              Pearson over all test rows at once
 
-                                exp_med  exp_mean   gxc_med  gxc_mean      top5        p5       p10     globP   vs TAUSO   features
-tauso_score_v1                    0.611     0.586     0.548     0.497    76.000     0.373     0.463     0.595  reference   genome-derived
+                                exp_med  exp_mean   gxc_med  gxc_mean      top5        p5       p10     globP   vs MAP-GAP   features
+mapgap_score_v1                   0.611     0.586     0.548     0.497    76.000     0.373     0.463     0.595  reference   genome-derived
 oligo_ai_score                    0.435     0.420     0.320     0.345    67.500     0.233     0.358     0.461    -0.176   published competitor
 kmers/xgboost/clean_exp           0.345     0.329     0.330     0.294    62.500     0.195     0.289     0.346    -0.266   sequence+chemistry
 kmers/rf/clean_exp+cov            0.342     0.331     0.312     0.286    59.250     0.181     0.290     0.371    -0.269   sequence+chemistry+covariates

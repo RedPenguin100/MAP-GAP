@@ -7,7 +7,7 @@ sequence is covered by test_mipomersen_real_search, which runs the real search.
 import pytest
 from click.testing import CliRunner
 
-from tauso.cli import main
+from mapgap.cli import main
 
 
 def run(sequence):

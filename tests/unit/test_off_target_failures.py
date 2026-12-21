@@ -8,8 +8,8 @@ from types import SimpleNamespace
 import pytest
 from click.testing import CliRunner
 
-from tauso import cli
-from tauso.off_target import search
+from mapgap import cli
+from mapgap.off_target import search
 
 SEQUENCE = "ACGTACGTACGT"
 

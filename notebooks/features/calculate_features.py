@@ -29,9 +29,9 @@ import pandas as pd
 from notebooks.consts import OLIGO_CSV_INDEXED
 from notebooks.data.OligoAI.utility import standardize_oligo_ai_data
 from notebooks.features.feature_extraction import _get_saved_features_dir
-from tauso.data.consts import CANONICAL_GENE_NAME
-from tauso.populate.calculators.calculator import Calculator
-from tauso.populate.feature_cache import LOOSE_SHARD_SUBDIR, loose_shard_dir
+from mapgap.data.consts import CANONICAL_GENE_NAME
+from mapgap.populate.calculators.calculator import Calculator
+from mapgap.populate.feature_cache import LOOSE_SHARD_SUBDIR, loose_shard_dir
 
 logger = logging.getLogger(__name__)
 

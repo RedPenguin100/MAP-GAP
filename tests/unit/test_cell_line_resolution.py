@@ -1,7 +1,7 @@
 """Unit tests for cell-line name resolution (case- and punctuation-tolerant lookup)."""
 import pytest
 
-from tauso.data.consts import (
+from mapgap.data.consts import (
     CELL_LINE_TO_DEPMAP,
     CELL_LINE_TO_DEPMAP_PROXY_DICT,
     resolve_depmap_id,
@@ -153,7 +153,7 @@ def test_every_canonical_proxy_round_trips():
 
 def test_default_cohort_cells_all_resolve():
     """cell_cohort.json is keyed by DepMap spellings; design_asos must reach every one."""
-    from tauso.cli import DEFAULT_COHORT_CELLS
+    from mapgap.cli import DEFAULT_COHORT_CELLS
 
     unresolved = [c for c in DEFAULT_COHORT_CELLS if resolve_depmap_id(c) is None]
     assert unresolved == []

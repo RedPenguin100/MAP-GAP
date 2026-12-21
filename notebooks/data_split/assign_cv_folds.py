@@ -26,7 +26,7 @@ from sklearn.model_selection import GroupKFold
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from notebooks.consts import OLIGO_AI_DATA_PATH, OLIGO_CSV_PROCESSED_AVERAGED
-from tauso.data.consts import CANONICAL_GENE_NAME
+from mapgap.data.consts import CANONICAL_GENE_NAME
 
 INDEX = "index_oligo"
 N_FOLDS = 5

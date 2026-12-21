@@ -17,7 +17,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from notebooks.consts import ORIGINAL_OLIGO_CSV, ORIGINAL_OLIGO_CSV_WITH_CANONICAL
 from notebooks.data.OligoAI.gene_corrections import AMBIGUOUS_ALIAS_BY_CUSTOM_ID, MANUAL_CANONICAL_MAPPING
-from tauso.data.consts import CANONICAL_GENE_NAME
+from mapgap.data.consts import CANONICAL_GENE_NAME
 
 
 def main():

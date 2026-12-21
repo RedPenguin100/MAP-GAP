@@ -4,9 +4,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from tauso.data.consts import CANONICAL_GENE_NAME, CHEMICAL_PATTERN, PS_PATTERN
-from tauso.debug import log_dataframe_memory
-from tauso.populate.calculators.calculator import Calculator
+from mapgap.data.consts import CANONICAL_GENE_NAME, CHEMICAL_PATTERN, PS_PATTERN
+from mapgap.debug import log_dataframe_memory
+from mapgap.populate.calculators.calculator import Calculator
 
 
 @pytest.fixture
@@ -23,7 +23,7 @@ def frame():
 
 
 def test_log_dataframe_memory_reports_total_and_heaviest_columns(frame, caplog):
-    with caplog.at_level(logging.INFO, logger="tauso.debug"):
+    with caplog.at_level(logging.INFO, logger="mapgap.debug"):
         log_dataframe_memory(frame, "after calculate_demo")
 
     message = caplog.text
@@ -41,16 +41,16 @@ def _stub_pipeline(calc, monkeypatch):
 
 
 def test_calculate_all_profiles_memory_only_when_enabled(frame, monkeypatch, caplog):
-    monkeypatch.delenv("TAUSO_PROFILE_MEM", raising=False)
+    monkeypatch.delenv("MAPGAP_PROFILE_MEM", raising=False)
     calc = Calculator(data=frame, data_version=None, overwrite=True)
     _stub_pipeline(calc, monkeypatch)
 
-    with caplog.at_level(logging.INFO, logger="tauso.debug"):
+    with caplog.at_level(logging.INFO, logger="mapgap.debug"):
         calc.calculate_all()
     assert "[MEM]" not in caplog.text
 
-    monkeypatch.setenv("TAUSO_PROFILE_MEM", "1")
+    monkeypatch.setenv("MAPGAP_PROFILE_MEM", "1")
     caplog.clear()
-    with caplog.at_level(logging.INFO, logger="tauso.debug"):
+    with caplog.at_level(logging.INFO, logger="mapgap.debug"):
         calc.calculate_all()
     assert caplog.text.count("[MEM]") > 1

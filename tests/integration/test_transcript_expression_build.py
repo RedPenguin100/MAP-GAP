@@ -11,10 +11,10 @@ import os
 import pandas as pd
 import pytest
 
-from tauso import cli
-from tauso.cli import build_cohort_transcript_expression
-from tauso.cli._download import TRANSCRIPT_EXPRESSION_PARQUET, TRANSCRIPT_EXPRESSION_PARTS
-from tauso.data.data import get_data_dir
+from mapgap import cli
+from mapgap.cli import build_cohort_transcript_expression
+from mapgap.cli._download import TRANSCRIPT_EXPRESSION_PARQUET, TRANSCRIPT_EXPRESSION_PARTS
+from mapgap.data.data import get_data_dir
 
 pytestmark = pytest.mark.integration
 
@@ -81,7 +81,7 @@ def test_rows_come_out_most_expressed_first(built):
 
 
 def test_the_gene_names_come_from_the_annotation(built):
-    from tauso.data.data import load_gtf_db
+    from mapgap.data.data import load_gtf_db
 
     d = pd.read_csv(built / "ACH-000004_transcript_expression.csv").dropna(subset=["Gene"])
     named = d.set_index("Transcript")["Gene"].to_dict()

@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from tauso.data.consts import ASO_SEQUENCE
+from mapgap.data.consts import ASO_SEQUENCE
 from notebooks.competitors.PFRED.pfred_glue import populate_pfred, validate_docker_container
 from notebooks.competitors.regen_common import load_indexed, validate_features
 from notebooks.features.feature_extraction import save_feature

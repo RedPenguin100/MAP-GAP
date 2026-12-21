@@ -28,7 +28,7 @@ from pfred_runner import populate_pfred, score_sequences, validate_docker_contai
 
 from notebooks.consts import OLIGO_CSV_PROCESSED  # noqa: E402
 from notebooks.features.feature_extraction import save_feature  # noqa: E402
-from tauso.data.consts import CANONICAL_GENE_NAME, CELL_LINE, INHIBITION_PERCENT, ASO_SEQUENCE  # noqa: E402
+from mapgap.data.consts import CANONICAL_GENE_NAME, CELL_LINE, INHIBITION_PERCENT, ASO_SEQUENCE  # noqa: E402
 
 
 def populate_and_save_pfred(version="oligo"):

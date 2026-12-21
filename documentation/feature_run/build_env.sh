@@ -13,14 +13,14 @@
 # Override via the environment if your layout differs:
 #     MM                 micromamba binary (default: $BASE/bin/micromamba, else PATH)
 #     MAMBA_ROOT_PREFIX  env/package store (default: $BASE/micromamba)
-#     ENV                env name           (default: tauso_repro)
+#     ENV                env name           (default: mapgap_repro)
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"   # the MAP-GAP clone
 BASE="$(dirname "$REPO")"                                    # the chosen base dir
 
 export MAMBA_ROOT_PREFIX="$BASE/micromamba"
-ENV="${ENV:-tauso_repro}"
+ENV="${ENV:-mapgap_repro}"
 if [ -z "${MM:-}" ]; then
   if [ -x "$BASE/bin/micromamba" ]; then MM="$BASE/bin/micromamba"; else MM="micromamba"; fi
 fi
@@ -48,7 +48,7 @@ else
   echo ">>> env '$ENV' already exists; skipping create"
 fi
 
-echo ">>> editable install of tauso into '$ENV'"
+echo ">>> editable install of mapgap into '$ENV'"
 if "$MM" run -n "$ENV" uv --version >/dev/null 2>&1; then
   "$MM" run -n "$ENV" uv pip install -e ".[dev]"
 else
@@ -57,4 +57,4 @@ fi
 
 echo ">>> verify"
 "$MM" run -n "$ENV" mapgap --help | head
-"$MM" run -n "$ENV" python -c "import tauso; print('tauso OK', tauso.__file__)"
+"$MM" run -n "$ENV" python -c "import mapgap; print('mapgap OK', mapgap.__file__)"

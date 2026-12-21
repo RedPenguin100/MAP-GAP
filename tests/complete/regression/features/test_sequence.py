@@ -1,6 +1,6 @@
 import pytest
 
-from tauso.populate.populate_sequence import populate_sequence_features
+from mapgap.populate.populate_sequence import populate_sequence_features
 
 
 @pytest.mark.parametrize("mini_sampled_data", [10000], indirect=True)

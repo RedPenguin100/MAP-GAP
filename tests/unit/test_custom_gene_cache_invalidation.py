@@ -6,9 +6,9 @@ only the sequence does, so nothing in the key tells them the data went stale.
 
 import pytest
 
-import tauso.genome.TranscriptMapper as mapper
-from tauso.populate.calculators import cache as cache_module
-from tauso.populate.calculators.cache import AssetCache
+import mapgap.genome.TranscriptMapper as mapper
+from mapgap.populate.calculators import cache as cache_module
+from mapgap.populate.calculators.cache import AssetCache
 
 GENE = "CUSTOM"
 FIRST = "ACGT" * 10

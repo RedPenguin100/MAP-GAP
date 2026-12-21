@@ -4,7 +4,7 @@ import tracemalloc
 
 import pytest
 
-from tauso.populate.populate_fold import populate_mfe_features
+from mapgap.populate.populate_fold import populate_mfe_features
 
 
 @pytest.mark.benchmark

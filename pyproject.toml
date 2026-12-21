@@ -3,7 +3,7 @@ requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "tauso"
+name = "mapgap"
 version = "1.0.0"
 description = "MAP-GAP: Mechanistic ASO efficacy prediction and design toolkit"
 readme = "README.md"
@@ -65,20 +65,19 @@ package-dir = {"" = "src"}
 include-package-data = true
 
 [tool.setuptools.package-data]
-"tauso.features.rnase_motifs" = ["weights/*.json"]
-"tauso.features.hybridization" = ["weights/*.csv"]
-"tauso.features.aso_rna" = ["weights/*.csv"]
-"tauso.data" = ["cell_lines/*.csv"]
+"mapgap.features.rnase_motifs" = ["weights/*.json"]
+"mapgap.features.hybridization" = ["weights/*.csv"]
+"mapgap.features.aso_rna" = ["weights/*.csv"]
+"mapgap.data" = ["cell_lines/*.csv"]
 
-"tauso.inference" = ["model/*.json", "model/*.txt"]
+"mapgap.inference" = ["model/*.json", "model/*.txt"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["tauso*"]
+include = ["mapgap*"]
 
 [project.scripts]
-mapgap = "tauso.cli:main"
-tauso = "tauso.cli:main"
+mapgap = "mapgap.cli:main"
 
 [tool.ruff]
 target-version = "py312"
@@ -104,12 +103,12 @@ ignore = [
 ]
 
 [tool.ruff.lint.isort]
-# Groups your internal 'tauso' imports separately from 3rd party libs
-known-first-party = ["tauso"]
+# Groups your internal 'mapgap' imports separately from 3rd party libs
+known-first-party = ["mapgap"]
 combine-as-imports = true
 
 [tool.ruff.lint.flake8-tidy-imports.banned-api]
-"notebooks" = { msg = "ILLEGAL IMPORT: src/tauso must never import from notebooks." }
+"notebooks" = { msg = "ILLEGAL IMPORT: src/mapgap must never import from notebooks." }
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**/*" = ["TID251"]
@@ -119,5 +118,5 @@ combine-as-imports = true
 # Advisory only: mypy runs non-blocking in CI (continue-on-error) — it reports, it does not gate.
 # Tighten per-module over time as annotation coverage improves.
 python_version = "3.12"
-files = ["src/tauso"]
+files = ["src/mapgap"]
 ignore_missing_imports = true

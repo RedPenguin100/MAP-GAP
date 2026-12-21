@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from tauso.populate.populate_structure import _BRANCH_POINT_WINDOW, _find_branch_point
+from mapgap.populate.populate_structure import _BRANCH_POINT_WINDOW, _find_branch_point
 
 LO, HI = _BRANCH_POINT_WINDOW
 

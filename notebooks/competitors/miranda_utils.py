@@ -4,7 +4,7 @@ import tempfile
 import pandas as pd
 from tqdm import tqdm
 from concurrent.futures import ProcessPoolExecutor, as_completed
-from tauso.data.consts import CANONICAL_GENE_NAME, ASO_SEQUENCE
+from mapgap.data.consts import CANONICAL_GENE_NAME, ASO_SEQUENCE
 
 # --- Configuration ---
 MIRANDA_EXEC = "miranda"

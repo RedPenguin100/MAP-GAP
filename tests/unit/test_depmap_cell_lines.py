@@ -6,7 +6,7 @@ it, so a name the project has already ruled on keeps the answer it was given.
 
 import pytest
 
-from tauso.data.consts import (
+from mapgap.data.consts import (
     CELL_LINE_TO_DEPMAP,
     CELL_LINE_TO_DEPMAP_PROXY_DICT,
     DEPMAP_MODELS,

@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from tauso.features.aso_rna.aso_rna import (
+from mapgap.features.aso_rna.aso_rna import (
     FEATURE_NAMES,
     JUNCTION_MEAN,
     OBSERVABLES,
@@ -22,7 +22,7 @@ from tauso.features.aso_rna.aso_rna import (
     step_regions,
     sugars,
 )
-from tauso.populate.populate_aso_rna import (
+from mapgap.populate.populate_aso_rna import (
     aso_rna_feature_name,
     aso_rna_feature_names,
     populate_aso_rna_features,

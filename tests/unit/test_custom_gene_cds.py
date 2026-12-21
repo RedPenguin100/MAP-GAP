@@ -2,7 +2,7 @@
 
 import pytest
 
-from tauso.genome.LocusInfo import CanonicalCds, GeneType, LocusInfo
+from mapgap.genome.LocusInfo import CanonicalCds, GeneType, LocusInfo
 
 SEQ = "ACGTACGT" * 20  # 160 nt
 CDS_START, CDS_END = 10, 40  # 30 nt in-frame coding span

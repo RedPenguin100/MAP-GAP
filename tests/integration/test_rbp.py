@@ -1,13 +1,13 @@
 import pytest
 
-from tauso.features.rbp.load_rbp import load_attract_data
-from tauso.populate.populate_rbp import encode_sequences, process_rbp
+from mapgap.features.rbp.load_rbp import load_attract_data
+from mapgap.populate.populate_rbp import encode_sequences, process_rbp
 
 
 def test_per_motif_occupancy_regression(data_regression):
     """
     Comprehensive regression test for the per-motif scorer (the probability of occupying at
-    least one site, 1 - exp(Sum log(1 - o))) using ALL real TAUSO PWM matrices against a highly
+    least one site, 1 - exp(Sum log(1 - o))) using ALL real MAP-GAP PWM matrices against a highly
     varied sequence set (including overlapping motifs).
     """
     # 1. Load the real matrices

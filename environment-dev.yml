@@ -1,4 +1,4 @@
-name: tauso
+name: mapgap
 
 channels:
   - conda-forge
@@ -12,4 +12,4 @@ dependencies:
   - graphviz
   - uv
   - pip:
-    - -e ".[dev]"  # installs tauso + all runtime + dev extras
+    - -e ".[dev]"  # installs mapgap + all runtime + dev extras

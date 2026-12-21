@@ -17,5 +17,5 @@ or legacy `.csv`) keyed on `index_<run>`. Empty shards are skipped with a warnin
 Output: `<run>_features.parquet` (+ its md5, printed to stdout).
 
 After uploading the parquet to Zenodo, set `ZENODO_FEATURES_RECORD` and the matching
-`FEATURE_CACHE_FILES[<run>]` entry in `src/tauso/populate/feature_cache.py` to the new
+`FEATURE_CACHE_FILES[<run>]` entry in `src/mapgap/populate/feature_cache.py` to the new
 record id + md5. Add a new key (e.g. `oligo_v2`) to ship a new run alongside.

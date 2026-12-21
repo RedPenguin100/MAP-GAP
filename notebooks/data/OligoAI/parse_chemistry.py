@@ -5,7 +5,7 @@ from functools import lru_cache
 
 import pandas as pd
 
-from tauso.data.consts import BACKBONE_MODS, CHEMICAL_PATTERN, MODIFICATION_STRING, PS_PATTERN, SUGAR_MODS
+from mapgap.data.consts import BACKBONE_MODS, CHEMICAL_PATTERN, MODIFICATION_STRING, PS_PATTERN, SUGAR_MODS
 
 logger = logging.getLogger(__name__)
 

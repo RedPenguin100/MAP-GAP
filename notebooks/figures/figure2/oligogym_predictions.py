@@ -30,7 +30,7 @@ from helm_bridge import add_helm_column  # noqa: E402
 from notebooks.models import common  # noqa: E402
 from run_baselines import build_featurizers, build_models, featurize  # noqa: E402
 
-from tauso.data.consts import ASO_SEQUENCE  # noqa: E402
+from mapgap.data.consts import ASO_SEQUENCE  # noqa: E402
 
 FEATURIZERS = {"k-mers": "kmers", "one-hot": "onehot", "thermo": "thermo"}
 MODELS = ("linear", "knn", "rf", "xgboost")

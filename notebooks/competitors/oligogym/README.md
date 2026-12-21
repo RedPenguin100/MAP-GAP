@@ -1,4 +1,4 @@
-# OligoGym baselines on the TAUSO / MAP-GAP split
+# OligoGym baselines on the MAP-GAP split
 
 [OligoGym](https://github.com/Roche/OligoGym) (Roche, Apache-2.0) is a benchmark suite for
 oligonucleotide property prediction: curated datasets, featurizers that read HELM notation, and
@@ -8,7 +8,7 @@ chemistry — with no genome, no accessibility, and no off-target search.
 That makes it the bar genome-derived features have to clear. This folder fits OligoGym's
 classical models on the **train+val rows of the frozen OligoAI split** and scores them on the
 **same held-out test rows**, with the **same metric suite** (`notebooks/models/evaluate.py`), so
-the numbers sit in one table next to the shipped `tauso_score_v1` model and published competitors.
+the numbers sit in one table next to the shipped `mapgap_score_v1` model and published competitors.
 
 ## Files
 
@@ -16,7 +16,7 @@ the numbers sit in one table next to the shipped `tauso_score_v1` model and publ
 |---|---|
 | `helm_bridge.py` | converts `aso_sequence` / `chemical_pattern` / `ps_pattern` → a HELM string |
 | `run_baselines.py` | fits each OligoGym featurizer × model on train+val, scores the test rows |
-| `score_tauso.py` | scores the shipped `tauso_score_v1` booster on those same test rows (trains nothing) |
+| `score_mapgap.py` | scores the shipped `mapgap_score_v1` booster on those same test rows (trains nothing) |
 | `score_competitors.py` | fetches the competition shards (`Zenodo 24633887`) and scores them on those same rows |
 | `compare.py` | merges all result JSONs into `results/comparison.txt` |
 | `results/` | the generated `.txt` tables and `.json` records |
@@ -27,18 +27,18 @@ OligoGym is not a repo dependency because it pins older packages (e.g., `scikit-
 its `oligogym/models.py` imports heavy optional libraries at module top. Run the OligoGym scripts in
 a separate environment where OligoGym is installed (`git clone https://github.com/Roche/OligoGym`
 and `pip install --no-deps -e /path/to/OligoGym`, alongside `scikit-learn`, `xgboost`, `pandas`,
-`numpy`, `pyarrow`, and the runtime deps needed by `notebooks.models.common`), and run the TAUSO
-and competitor reference scripts in the repo's `tauso` environment:
+`numpy`, `pyarrow`, and the runtime deps needed by `notebooks.models.common`), and run the MAP-GAP
+and competitor reference scripts in the repo's `mapgap` environment:
 
 ```bash
-# OligoGym baselines (needs OligoGym + TAUSO_DATA_DIR / MAPGAP_DATA_DIR for the feature cache)
+# OligoGym baselines (needs OligoGym + MAPGAP_DATA_DIR for the feature cache)
 conda run -n oligogym_env python notebooks/competitors/oligogym/run_baselines.py --tag _plain
 conda run -n oligogym_env python notebooks/competitors/oligogym/run_baselines.py \
     --extra dose transfection cell_line gene --tag _steelman
 
-# Reference rows (needs the repo environment + TAUSO_DATA_DIR / MAPGAP_DATA_DIR)
-conda run -n tauso python notebooks/competitors/oligogym/score_tauso.py
-conda run -n tauso python notebooks/competitors/oligogym/score_competitors.py
+# Reference rows (needs the repo environment + MAPGAP_DATA_DIR)
+conda run -n mapgap python notebooks/competitors/oligogym/score_mapgap.py
+conda run -n mapgap python notebooks/competitors/oligogym/score_competitors.py
 
 # Combine into results/comparison.txt
 python notebooks/competitors/oligogym/compare.py
@@ -74,7 +74,7 @@ Representative rows:
 
 | model | sees | exp_med | gxc_med | top5 | globP |
 |---|---|---|---|---|---|
-| `tauso_score_v1` | 679 genome-derived features | **0.611** | **0.548** | **76.0** | **0.595** |
+| `mapgap_score_v1` | 679 genome-derived features | **0.611** | **0.548** | **76.0** | **0.595** |
 | `oligo_ai_score` | sequence + transcript context | 0.435 | 0.320 | 67.5 | 0.461 |
 | `kmers/xgboost/clean_exp` | sequence + chemistry | 0.345 | 0.330 | 62.5 | 0.346 |
 | `onehot/xgboost/clean_exp` | sequence + chemistry | 0.329 | 0.287 | 61.5 | 0.318 |
@@ -84,7 +84,7 @@ Representative rows:
 | `PFRED_PLS` | PFRED | 0.017 | 0.043 | 44.8 | -0.038 |
 | `thermo/knn/reg` (weakest OligoGym model) | sequence + chemistry | 0.138 | 0.134 | 51.3 | 0.177 |
 
-The best sequence-only baseline reaches 0.345 within-experiment Spearman against `tauso_score_v1`'s
+The best sequence-only baseline reaches 0.345 within-experiment Spearman against `mapgap_score_v1`'s
 0.611 (a gap of 0.266). OligoAI sits between them at 0.435. Every OligoGym configuration except
 the two weakest (`thermo/linear/reg` at 0.153 and `thermo/knn/reg` at 0.138) beats every published
 tool other than OligoAI — PFRED, OligoWalk (DNA parameters with target refolding), Sfold, and
@@ -100,7 +100,7 @@ whichever featurizer feeds them, while ridge lands at 0.15–0.27 and kNN at 0.1
 ## What the comparison is and is not
 
 - Both sides are scored on identical test rows by identical code, so the ranking is fair.
-- The plain baselines are **sequence + chemistry only**, while `tauso_score_v1` also has dose,
+- The plain baselines are **sequence + chemistry only**, while `mapgap_score_v1` also has dose,
   cell line, and transfection method. Because `volume_nm`, `cell_line`, and `canonical_gene_name`
   are constant within each experiment (`custom_id`), they cannot improve the within-experiment
   ranking (`exp_med`). The `--extra dose transfection cell_line gene` (`_steelman`) run confirms

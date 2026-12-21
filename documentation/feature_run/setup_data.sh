@@ -4,13 +4,13 @@
 # correct, non-redundant order. Path-relative and self-locating; launch however
 # you like (directly, or wrapped by a job scheduler).
 #
-# Verified against tauso cli.py: `setup-all` already chains
+# Verified against mapgap CLI: `setup-all` already chains
 #   genome -> bowtie -> omics(depmap, mrna-halflife, tgcn, ATtRACT, ribo-seq)
 # so the omics sub-steps must NOT be invoked separately. The only repeat is
 # `setup-tgcn` (also run by build-cell-context); it is idempotent.
 #
 # Overrides (env):
-#   MM, MAMBA_ROOT_PREFIX, ENV, MAPGAP_DATA_DIR (or TAUSO_DATA_DIR)
+#   MM, MAMBA_ROOT_PREFIX, ENV, MAPGAP_DATA_DIR
 #   BOWTIE_THREADS         (default: nproc — the cores available to the process)
 #   BOWTIE_MEM_PER_THREAD  (default: 2048 MB)
 set -euo pipefail
@@ -19,8 +19,8 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"   # the MAP-GAP clone
 BASE="$(dirname "$REPO")"                                    # the chosen base dir
 
 export MAMBA_ROOT_PREFIX="$BASE/micromamba"
-export MAPGAP_DATA_DIR="${MAPGAP_DATA_DIR:-${TAUSO_DATA_DIR:-$BASE/.tauso_data}}"
-ENV="${ENV:-tauso_repro}"
+export MAPGAP_DATA_DIR="${MAPGAP_DATA_DIR:-$BASE/.mapgap_data}"
+ENV="${ENV:-mapgap_repro}"
 if [ -z "${MM:-}" ]; then
   if [ -x "$BASE/bin/micromamba" ]; then MM="$BASE/bin/micromamba"; else MM="micromamba"; fi
 fi

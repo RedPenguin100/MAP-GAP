@@ -2,8 +2,8 @@
 
 import pandas as pd
 
-from tauso.data.consts import ASO_SEQUENCE
-from tauso.populate.populate_sequence import (
+from mapgap.data.consts import ASO_SEQUENCE
+from mapgap.populate.populate_sequence import (
     TERMINAL_OHE_N,
     one_hot_feature_names,
     populate_sequence_one_hot_encoded,

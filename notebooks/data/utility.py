@@ -1,6 +1,6 @@
 import pandas as pd
 
-from tauso.data.consts import (
+from mapgap.data.consts import (
     CANONICAL_GENE_NAME,
     CELL_LINE,
     CELL_LINE_DEPMAP,
@@ -10,7 +10,7 @@ from tauso.data.consts import (
     resolve_depmap_id,
     resolve_depmap_proxy,
 )
-from tauso.util import get_antisense_rna
+from mapgap.util import get_antisense_rna
 
 
 def standardize_cell_line(df: pd.DataFrame) -> pd.DataFrame:

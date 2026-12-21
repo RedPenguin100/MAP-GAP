@@ -1,14 +1,14 @@
 # MAP-GAP Setup Reference
 
-A command, disk, and time cheat sheet. For explanations, see [Data Setup](DATA_SETUP.md). (`mapgap` is also aliased as `tauso`; `MAPGAP_DATA_DIR` falls back to `TAUSO_DATA_DIR`.)
+A command, disk, and time cheat sheet. For explanations, see [Data Setup](DATA_SETUP.md).
 
 ## Data directory
 
 ```bash
 # Per environment (persists, scoped to the conda env)
-mamba activate tauso
+mamba activate mapgap
 mamba env config vars set MAPGAP_DATA_DIR=/path/to/your/data
-mamba deactivate && mamba activate tauso
+mamba deactivate && mamba activate mapgap
 
 # Shell-wide
 echo 'export MAPGAP_DATA_DIR=/path/to/your/data' >> ~/.bashrc   # or ~/.zshrc
@@ -17,14 +17,14 @@ echo 'export MAPGAP_DATA_DIR=/path/to/your/data' >> ~/.bashrc   # or ~/.zshrc
 export MAPGAP_DATA_DIR=/path/to/your/data
 
 # Where is it now?
-python -c "from tauso.data.data import get_data_dir; print(get_data_dir())"
+python -c "from mapgap.data.data import get_data_dir; print(get_data_dir())"
 
 # Manage env vars
 mamba env config vars list
 mamba env config vars unset MAPGAP_DATA_DIR
 ```
 
-Default location: `~/.local/share/mapgap` (reusing `~/.local/share/tauso` if present). Set this before the first `mapgap setup-all`.
+Default location: `~/.local/share/mapgap`. Set this before the first `mapgap setup-all`.
 
 ## Setup commands
 
@@ -84,14 +84,14 @@ CELL_NAMES...        # cell lines to add (e.g. HEPG2 HELA)
 
 ```bash
 # Package
-python -c "import tauso; print(tauso.__file__)"
+python -c "import mapgap; print(mapgap.__file__)"
 
 # Data directory and contents
-python -c "from tauso.data.data import get_data_dir; print(get_data_dir())"
-ls -lh "$(python -c 'from tauso.data.data import get_data_dir; print(get_data_dir())')"
+python -c "from mapgap.data.data import get_data_dir; print(get_data_dir())"
+ls -lh "$(python -c 'from mapgap.data.data import get_data_dir; print(get_data_dir())')"
 
 # Genome / annotation DB loads
-python -c "from tauso.data.data import load_gtf_db; db = load_gtf_db('GRCh38'); print('genes:', db.count_features_of_type('gene'))"
+python -c "from mapgap.data.data import load_gtf_db; db = load_gtf_db('GRCh38'); print('genes:', db.count_features_of_type('gene'))"
 ```
 
 ## Disk space (GRCh38)

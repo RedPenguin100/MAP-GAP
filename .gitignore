@@ -1,6 +1,6 @@
 .idea/
 .vscode/
-/src/tauso.egg-info/
+/src/mapgap.egg-info/
 ./data/
 ./src/data/
 *.Identifier
@@ -14,8 +14,8 @@ __pycache__/
 notebooks/external
 /build/
 
-# Feature caches: large + regeneratable, distributed via Zenodo (`tauso setup-features`)
-# and resolved from TAUSO_DATA_DIR/features/<run>/ -- never tracked in the repo.
+# Feature caches: large + regeneratable, distributed via Zenodo (`mapgap setup-features`)
+# and resolved from MAPGAP_DATA_DIR/features/<run>/ -- never tracked in the repo.
 /notebooks/saved_features_oligo/
 /notebooks/saved_features_v2/
 /notebooks/saved_features_oligo_old/
@@ -33,7 +33,7 @@ CLAUDE.md
 # Trained model artifacts (regenerable via train_model.py)
 notebooks/models/SimpleModels/
 
-# Per-feature CSVs (regenerable from bigWigs + ASO data via tauso populate / notebooks/features/feature_extraction)
+# Per-feature CSVs (regenerable from bigWigs + ASO data via mapgap populate / notebooks/features/feature_extraction)
 notebooks/saved_features_oligo/
 
 # Competitor scored data (regenerable by running the competitor model on the dataset)

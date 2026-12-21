@@ -4,7 +4,7 @@ The ``notebooks/saved_features_<run>`` caches are large (the ``oligo`` run is ~1
 single-column shards) and should not live in git. This tool outer-joins every feature into one
 wide ``<run>_features.parquet`` (zstd, with native dtypes/nulls) for upload to Zenodo. At load
 time it is just one (multi-column) parquet in the store folder alongside any per-feature dev
-shards; ``tauso setup-features`` downloads it into ``TAUSO_DATA_DIR/features/<run>/``.
+shards; ``mapgap setup-features`` downloads it into ``MAPGAP_DATA_DIR/features/<run>/``.
 
 Accepts ``.parquet`` (current ``save_feature_internal`` format) or ``.csv`` (legacy) shards,
 and skips empty shards with a warning so a single bad file doesn't kill the pack.
@@ -25,8 +25,8 @@ from pathlib import Path
 import pandas as pd
 
 from notebooks.features.feature_extraction import _get_saved_features_dir, get_dtype_for_feature
-from tauso.cli_utils import md5_file
-from tauso.populate.feature_cache import loose_shard_dir
+from mapgap.cli_utils import md5_file
+from mapgap.populate.feature_cache import loose_shard_dir
 
 
 def pack_features(
@@ -131,7 +131,7 @@ def main():
     )
     logging.info("  md5         : %s", parquet_md5)
     logging.info("")
-    logging.info("After uploading to Zenodo, set in src/tauso/populate/feature_cache.py:")
+    logging.info("After uploading to Zenodo, set in src/mapgap/populate/feature_cache.py:")
     logging.info('    ZENODO_FEATURES_RECORD = "<record id>"')
     logging.info(
         '    FEATURE_CACHE_FILES["%s"] = {"filename": "%s", "md5": "%s"}', args.run, out_path.name, parquet_md5

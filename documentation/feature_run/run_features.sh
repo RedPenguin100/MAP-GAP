@@ -3,14 +3,14 @@
 #   run_features.sh            all features, single job
 #   run_features.sh K N        gene partition K of N (saves to a partition dir)
 #   run_features.sh merge N    merge N partition dirs into the main feature dir
-# Env: MM, MAMBA_ROOT_PREFIX, MAPGAP_DATA_DIR (or TAUSO_DATA_DIR), ENV, CPUS (default nproc),
+# Env: MM, MAMBA_ROOT_PREFIX, MAPGAP_DATA_DIR, ENV, CPUS (default nproc),
 #      OFFHOME_CACHE=1 (keep caches off $HOME), OVERWRITE=1 (force recompute).
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 BASE="$(dirname "$REPO")"
 export MAMBA_ROOT_PREFIX="$BASE/micromamba"
-export MAPGAP_DATA_DIR="${MAPGAP_DATA_DIR:-${TAUSO_DATA_DIR:-$BASE/.tauso_data}}"
-ENV="${ENV:-tauso_repro}"
+export MAPGAP_DATA_DIR="${MAPGAP_DATA_DIR:-$BASE/.mapgap_data}"
+ENV="${ENV:-mapgap_repro}"
 if [ -z "${MM:-}" ]; then
   if [ -x "$BASE/bin/micromamba" ]; then MM="$BASE/bin/micromamba"; else MM="micromamba"; fi
 fi

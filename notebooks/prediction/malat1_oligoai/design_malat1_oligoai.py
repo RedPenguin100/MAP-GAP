@@ -13,12 +13,12 @@ from pathlib import Path
 import pandas as pd
 
 from notebooks.data.OligoAI.parse_chemistry import transform_linkage_to_oligo, transform_pattern_to_oligo
-from tauso.aso_generation import default_config, get_initial_data
-from tauso.data.consts import ASO_SEQUENCE
-from tauso.data.data import get_paths
-from tauso.genome.read_human_genome import get_locus_to_data_dict
-from tauso.off_target.search import count_offtarget_matches_bulk
-from tauso.populate.calculators.cache import AssetCache
+from mapgap.aso_generation import default_config, get_initial_data
+from mapgap.data.consts import ASO_SEQUENCE
+from mapgap.data.data import get_paths
+from mapgap.genome.read_human_genome import get_locus_to_data_dict
+from mapgap.off_target.search import count_offtarget_matches_bulk
+from mapgap.populate.calculators.cache import AssetCache
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[2]  # notebooks/prediction/malat1_oligoai -> repo root

@@ -6,7 +6,7 @@ and that the batch query FASTA format written by the RIsearch invocation is corr
 import pytest
 from Bio.Seq import Seq
 
-from tauso.util import get_antisense, get_antisense_rna
+from mapgap.util import get_antisense, get_antisense_rna
 
 SAMPLE_ASO_SEQS = [
     "ATCGATCGATCG",

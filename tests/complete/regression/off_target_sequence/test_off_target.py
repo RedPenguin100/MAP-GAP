@@ -5,16 +5,16 @@ import pandas as pd
 import pytest
 from notebooks.data.OligoAI.curate_gene_labels import alignment_stats
 
-from tauso.data.data import get_paths
-from tauso.genome.read_human_genome import get_locus_to_data_dict
-from tauso.off_target.search import (
+from mapgap.data.data import get_paths
+from mapgap.genome.read_human_genome import get_locus_to_data_dict
+from mapgap.off_target.search import (
     annotate_hits,
     count_offtarget_matches_bulk,
     find_all_gene_off_targets_BULK,
     find_all_gene_off_targets_bulk_sequences,
     run_bowtie_search,
 )
-from tauso.util import get_antisense
+from mapgap.util import get_antisense
 
 
 def generate_200_test_sequences():
@@ -180,7 +180,7 @@ def test_count_offtarget_matches_bulk_malat1_regression():
     designed 2'-MOE ASOs. Locks in the current counts ahead of any de-duplication of the bulk helpers."""
     sentinel = Path(get_paths("GRCh38")["fasta"]).parent / "GRCh38_bowtie_index" / "SUCCESS"
     if not sentinel.exists():
-        pytest.fail("GRCh38 Bowtie index not built (run: tauso setup-bowtie --genome GRCh38)")
+        pytest.fail("GRCh38 Bowtie index not built (run: mapgap setup-bowtie --genome GRCh38)")
 
     fixture = pd.read_csv(_MALAT1_OFFTARGET_FIXTURE)
     seqs = fixture["aso_sequence_5_to_3"].tolist()

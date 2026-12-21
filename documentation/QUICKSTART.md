@@ -2,14 +2,12 @@
 
 The short path from a clean machine to a working MAP-GAP installation. For the reasoning behind each step, follow the linked guides.
 
-> **Compatibility note:** The CLI is installed as both `mapgap` and `tauso`; the internal Python package remains `tauso` for `v1.0.0` compatibility.
-
 ## 1. Install
 
 ```bash
 mamba env create -f environment-dev.yml
-mamba activate tauso
-python -c "import tauso; print(tauso.__file__)"
+mamba activate mapgap
+python -c "import mapgap; print(mapgap.__file__)"
 mapgap --help
 ```
 
@@ -17,14 +15,12 @@ Building the environment downloads a large dependency set and takes several minu
 
 ## 2. Choose a data directory
 
-A full data setup is on the order of 10–12 GB. Decide where it lives **before** step 3, or it goes to `~/.local/share/mapgap` (reusing `~/.local/share/tauso` if that folder already exists):
+A full data setup is on the order of 10–12 GB. Decide where it lives **before** step 3, or it goes to `~/.local/share/mapgap`:
 
 ```bash
 mamba env config vars set MAPGAP_DATA_DIR=/path/to/your/data
-mamba deactivate && mamba activate tauso
+mamba deactivate && mamba activate mapgap
 ```
-
-(`TAUSO_DATA_DIR` is still honored as a fallback if `MAPGAP_DATA_DIR` is unset.)
 
 ## 3. Download and build the data & model
 

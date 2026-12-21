@@ -6,7 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from notebooks.competitors.regen_common import load_gene_mapped, validate_features
 from notebooks.features.feature_extraction import save_feature
-from tauso.features.competition.oligowalk_utils import (
+from mapgap.features.competition.oligowalk_utils import (
     FLAGS_DEFAULT,
     FLAGS_DNA_TARGET_STRUCTURE,
     populate_oligowalk,

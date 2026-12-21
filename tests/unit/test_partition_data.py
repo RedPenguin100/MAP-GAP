@@ -1,7 +1,7 @@
 import pandas as pd
 from notebooks.features.calculate_features import partition_data
 
-from tauso.data.consts import CANONICAL_GENE_NAME
+from mapgap.data.consts import CANONICAL_GENE_NAME
 
 
 def test_partition_data_is_disjoint_and_complete():

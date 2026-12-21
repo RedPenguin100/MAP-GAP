@@ -57,7 +57,7 @@ def row_to_helm(sequence, chemical_pattern, ps_pattern):
 
 def add_helm_column(df, column="helm"):
     """Add a HELM column built from the sequence and the two chemistry patterns."""
-    from tauso.data.consts import ASO_SEQUENCE, CHEMICAL_PATTERN, PS_PATTERN
+    from mapgap.data.consts import ASO_SEQUENCE, CHEMICAL_PATTERN, PS_PATTERN
 
     df = df.copy()
     df[column] = [

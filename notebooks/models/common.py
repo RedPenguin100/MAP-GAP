@@ -12,7 +12,7 @@ from notebooks.models.utility import load_and_validate_final_data
 from notebooks.preprocessing import assign_cohort
 from sklearn.model_selection import GroupKFold
 
-from tauso.data.consts import CANONICAL_GENE_NAME, INHIBITION_PERCENT
+from mapgap.data.consts import CANONICAL_GENE_NAME, INHIBITION_PERCENT
 
 METRICS = ("exp_med", "exp_mean", "gxc_med", "gxc_mean", "top5", "p5", "p10", "globP")
 RESULTS_DIR = Path(__file__).parent / "results"
@@ -37,7 +37,7 @@ def strict_gapmer_mask(df):
     AND a full phosphorothioate backbone (no PO linkages). Stricter than the repo's sugar-only filter."""
     from notebooks.preprocessing import STRICT_GAPMER_PATTERNS
 
-    from tauso.data.consts import CHEMICAL_PATTERN
+    from mapgap.data.consts import CHEMICAL_PATTERN
 
     return df[CHEMICAL_PATTERN].isin(STRICT_GAPMER_PATTERNS) & (df["mod_ps_po_percentage"] == 0)
 

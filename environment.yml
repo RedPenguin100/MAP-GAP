@@ -1,4 +1,4 @@
-name: tauso
+name: mapgap
 
 channels:
   - conda-forge
