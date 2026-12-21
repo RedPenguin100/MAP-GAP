@@ -20,7 +20,6 @@ BASE="$(dirname "$REPO")"                                    # the chosen base d
 
 export MAMBA_ROOT_PREFIX="$BASE/micromamba"
 export MAPGAP_DATA_DIR="${MAPGAP_DATA_DIR:-${TAUSO_DATA_DIR:-$BASE/.tauso_data}}"
-export TAUSO_DATA_DIR="$MAPGAP_DATA_DIR"
 ENV="${ENV:-tauso_repro}"
 if [ -z "${MM:-}" ]; then
   if [ -x "$BASE/bin/micromamba" ]; then MM="$BASE/bin/micromamba"; else MM="micromamba"; fi
