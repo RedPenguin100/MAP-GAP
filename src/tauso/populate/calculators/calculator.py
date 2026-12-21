@@ -896,7 +896,7 @@ class Calculator:
 
         # Opt-in: a long cluster run that dies on memory can be re-run with this set to
         # see which step grew the frame and which columns carry it.
-        profile_memory = os.environ.get("TAUSO_PROFILE_MEM") == "1"
+        profile_memory = os.environ.get("MAPGAP_PROFILE_MEM", os.environ.get("TAUSO_PROFILE_MEM")) == "1"
 
         for step in pipeline_steps:
             logger.info(f"[Calculator] Starting step: {step.__name__}")

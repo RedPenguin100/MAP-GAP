@@ -83,7 +83,7 @@ class _LevelColourFormatter(logging.Formatter):
 
 @click.group()
 def main():
-    """Tauso: ASO Design Toolkit"""
+    """MAP-GAP: ASO Design Toolkit"""
     logging.basicConfig(level=logging.INFO)
     for handler in logging.getLogger().handlers:
         handler.setFormatter(
@@ -254,10 +254,10 @@ def build_cell_context(ctx, cell_names, reset, genome, cai, force):
     --no-cai to skip the CAI weight computation step.
 
     Example:
-      tauso build-cell-context                            # default cohort, with CAI
-      tauso build-cell-context --no-cai                   # skip CAI
-      tauso build-cell-context HEPG2 SNU449 HELA          # custom cohort (append)
-      tauso build-cell-context --reset HEPG2 SNU449       # custom cohort (replace)
+      mapgap build-cell-context                            # default cohort, with CAI
+      mapgap build-cell-context --no-cai                   # skip CAI
+      mapgap build-cell-context HEPG2 SNU449 HELA          # custom cohort (append)
+      mapgap build-cell-context --reset HEPG2 SNU449       # custom cohort (replace)
     """
     data_dir = get_data_dir()
     cohort_exists = os.path.exists(os.path.join(data_dir, "cell_cohort.json"))
@@ -302,7 +302,7 @@ def build_cell_context(ctx, cell_names, reset, genome, cai, force):
 def add_cell(cell_names, reset):
     """
     Search for cell lines by name and add them to the project cohort.
-    Example: tauso add-cell "HepG2" "HeLa" "U251"
+    Example: mapgap add-cell "HepG2" "HeLa" "U251"
     """
     data_dir = get_data_dir()
     profiles_path = os.path.join(data_dir, "OmicsProfiles.csv")
@@ -391,7 +391,7 @@ def build_cohort_transcript_expression(force):
     output_dir = os.path.join(data_dir, "processed_transcript_expression")
 
     if not os.path.exists(manifest_path):
-        echo_err("No cohort found. Use 'tauso add-cell' first.")
+        echo_err("No cohort found. Use 'mapgap add-cell' first.")
         return
 
     with open(manifest_path, "r") as f:
@@ -495,12 +495,12 @@ def build_cohort_expression(genome):
     gene_csv = os.path.join(data_dir, GENE_EXPRESSION_CSV)
 
     if not os.path.exists(manifest_path):
-        echo_err("No cohort found. Use 'tauso add-cell' first.")
+        echo_err("No cohort found. Use 'mapgap add-cell' first.")
         return
 
     if not parquet_exists(gene_csv):
         echo_err(f"Expression parquet not found for {gene_csv}")
-        click.echo("Run 'tauso setup-depmap' to download and convert it.")
+        click.echo("Run 'mapgap setup-depmap' to download and convert it.")
         return
 
     with open(manifest_path, "r") as f:
@@ -773,7 +773,7 @@ def setup_model(version, force, source):
 def setup_tgcn(organism, force):
     """
     Fetch a tRNA gene copy number (tGCN) table from GtRNAdb and write it
-    to TAUSO_DATA_DIR. The tAI feature loads this table at first use;
+    to MAPGAP_DATA_DIR (or legacy TAUSO_DATA_DIR). The tAI feature loads this table at first use;
     without it, populate_tai cannot run.
     """
     from codonbias.scores import fetch_GCN_from_GtRNAdb
@@ -814,7 +814,7 @@ def setup_attract(force):
 
     Source: https://zenodo.org/records/20366079 (DOI 10.5281/zenodo.20366079),
     a frozen mirror of the ATtRACT DB. Installs into the 'attract' subfolder of
-    TAUSO_DATA_DIR.
+    MAPGAP_DATA_DIR (or legacy TAUSO_DATA_DIR).
     """
     ZENODO_RECORD = "20366079"
     FILES = {
@@ -842,7 +842,7 @@ def refresh_depmap_names():
 
     source = os.path.join(get_data_dir(), "Model.csv")
     if not os.path.exists(source):
-        echo_err(f"{source} not found. Run 'tauso setup-depmap' first.")
+        echo_err(f"{source} not found. Run 'mapgap setup-depmap' first.")
         sys.exit(1)
 
     destination = Path(consts.__file__).resolve().parent / "cell_lines" / "depmap_models.csv"
@@ -864,7 +864,7 @@ def refresh_depmap_names():
 def setup_features(run, force, include_competition):
     """
     Download the frozen feature cache (one wide parquet) from Zenodo into
-    TAUSO_DATA_DIR/features/<run>/.
+    MAPGAP_DATA_DIR/features/<run>/ (or legacy TAUSO_DATA_DIR).
 
     This is the index-keyed cache for the original ASO dataset -- an OPTIONAL fast path so
     modeling/notebooks don't recompute the full feature matrix. Computing features for new
@@ -1030,7 +1030,7 @@ def setup_genome(genome, force, remove_gz):
     Supports GRCh38 (Human) and GRCm39 (Mouse).
     Always downloads the 'basic' gene annotation subset.
 
-    :Note: You may set the TAUSO_DATA_DIR environment variable to switch the folder.
+    :Note: You may set the MAPGAP_DATA_DIR (or legacy TAUSO_DATA_DIR) environment variable to switch the folder.
     """
     paths = get_paths(genome)
     fasta_path = paths["fasta"]
@@ -1159,7 +1159,7 @@ def run_off_target(sequence, genome, mismatches, output):
         if not os.path.exists(sentinel_path):
             click.echo(click.style(f"❌ Error: Bowtie index for '{genome}' is missing.", fg="red"))
             click.echo("The search cannot run because the genome index has not been built.")
-            click.echo(f"\nPlease run this command first:\n  tauso setup-bowtie --genome {genome}")
+            click.echo(f"\nPlease run this command first:\n  mapgap setup-bowtie --genome {genome}")
             sys.exit(1)
 
     except Exception as e:
@@ -1229,7 +1229,7 @@ def setup_bowtie(genome, force, threads, mem_per_thread):
 
     except FileNotFoundError:
         click.echo(click.style(f"Error: FASTA file for {genome} not found.", fg="red"))
-        click.echo(f"Please run 'tauso setup-genome --genome {genome}' first.")
+        click.echo(f"Please run 'mapgap setup-genome --genome {genome}' first.")
         sys.exit(1)
     except Exception as e:
         click.echo(click.style(f"Error building Bowtie index: {e}", fg="red"))

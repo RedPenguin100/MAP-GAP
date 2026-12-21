@@ -4,7 +4,7 @@
 # launching expensive multi-node jobs. Path-relative + self-locating.
 #
 # Run as ONE cheap job, then only launch the 4x128 partitions if it passes:
-#     tauso_run --cpu=16 "bash <BASE>/TAUSO/documentation/feature_run/preflight.sh"
+#     bash <BASE>/MAP-GAP/documentation/feature_run/preflight.sh
 #
 # It checks two things that have bitten us:
 set -uo pipefail
@@ -12,7 +12,8 @@ set -uo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 BASE="$(dirname "$REPO")"
 export MAMBA_ROOT_PREFIX="$BASE/micromamba"
-export TAUSO_DATA_DIR="$BASE/.tauso_data"
+export MAPGAP_DATA_DIR="${MAPGAP_DATA_DIR:-${TAUSO_DATA_DIR:-$BASE/.tauso_data}}"
+export TAUSO_DATA_DIR="$MAPGAP_DATA_DIR"
 ENV="${ENV:-tauso_repro}"
 if [ -z "${MM:-}" ]; then
   if [ -x "$BASE/bin/micromamba" ]; then MM="$BASE/bin/micromamba"; else MM="micromamba"; fi
@@ -21,7 +22,7 @@ CPUS="${CPUS:-$(nproc)}"
 cd "$REPO"
 run() { "$MM" run -n "$ENV" "$@"; }
 
-echo ">>> preflight: TAUSO_DATA_DIR=$TAUSO_DATA_DIR  (node $(hostname))"
+echo ">>> preflight: MAPGAP_DATA_DIR=$MAPGAP_DATA_DIR  (node $(hostname))"
 
 # --- 1. 1-gene canary through the full pipeline -------------------------------
 # genes[0::CANARY_N] is exactly one gene when CANARY_N exceeds the gene count.

@@ -10,7 +10,7 @@ logger = logging.getLogger(__name__)
 
 # The DepMap matrix every gene's mean is taken over, and the table of means itself. The
 # means depend on that file and on which genes the annotation calls valid, so they are
-# computed once by `tauso build-general-expression` rather than per run.
+# computed once by `mapgap build-general-expression` rather than per run.
 OMICS_FILENAME = "OmicsExpressionTPMLogp1HumanAllGenesStranded.parquet"
 GENERAL_EXPRESSION_FILENAME = "general_expression.parquet"
 
@@ -25,7 +25,7 @@ def get_general_expression_of_genes(EXP_path, valid_genes):
     valid_genes_set = set(valid_genes)
 
     if not parquet_exists(EXP_path):
-        raise FileNotFoundError(f"No Parquet for {EXP_path}. Run 'tauso setup-depmap'.")
+        raise FileNotFoundError(f"No Parquet for {EXP_path}. Run 'mapgap setup-depmap'.")
     potential_gene_cols = [c for c in expression_columns(EXP_path) if "(" in c]
     valid_cols = [c for c in potential_gene_cols if c.split(" (")[0] in valid_genes_set]
 
@@ -74,7 +74,7 @@ def build_general_expression(genome: str = "GRCh38") -> pd.DataFrame:
 def load_general_expression(genome: str = "GRCh38") -> pd.DataFrame:
     """The per-gene mean expression, most expressed first.
 
-    Built on first use and read from the data dir after; `tauso build-general-expression`
+    Built on first use and read from the data dir after; `mapgap build-general-expression`
     does the same thing ahead of time.
     """
     from ..frames import arrow_strings

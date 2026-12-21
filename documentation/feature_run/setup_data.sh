@@ -10,16 +10,17 @@
 # `setup-tgcn` (also run by build-cell-context); it is idempotent.
 #
 # Overrides (env):
-#   MM, MAMBA_ROOT_PREFIX, ENV, TAUSO_DATA_DIR
+#   MM, MAMBA_ROOT_PREFIX, ENV, MAPGAP_DATA_DIR (or TAUSO_DATA_DIR)
 #   BOWTIE_THREADS         (default: nproc — the cores available to the process)
 #   BOWTIE_MEM_PER_THREAD  (default: 2048 MB)
 set -euo pipefail
 
-REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"   # the TAUSO clone
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"   # the MAP-GAP clone
 BASE="$(dirname "$REPO")"                                    # the chosen base dir
 
 export MAMBA_ROOT_PREFIX="$BASE/micromamba"
-export TAUSO_DATA_DIR="$BASE/.tauso_data"
+export MAPGAP_DATA_DIR="${MAPGAP_DATA_DIR:-${TAUSO_DATA_DIR:-$BASE/.tauso_data}}"
+export TAUSO_DATA_DIR="$MAPGAP_DATA_DIR"
 ENV="${ENV:-tauso_repro}"
 if [ -z "${MM:-}" ]; then
   if [ -x "$BASE/bin/micromamba" ]; then MM="$BASE/bin/micromamba"; else MM="micromamba"; fi
@@ -34,17 +35,17 @@ if [ "${OFFHOME_CACHE:-0}" = "1" ]; then
   mkdir -p "$XDG_CACHE_HOME" "$TMPDIR"
 fi
 
-mkdir -p "$TAUSO_DATA_DIR"
+mkdir -p "$MAPGAP_DATA_DIR"
 cd "$REPO"
 run() { "$MM" run -n "$ENV" "$@"; }
 
 echo ">>> [1/3] setup-all  (genome, bowtie, omics[depmap/mrna/tgcn/attract/riboseq])"
-run tauso setup-all -t "$THREADS" --mem-per-thread "$MEM_PER_THREAD"
+run mapgap setup-all -t "$THREADS" --mem-per-thread "$MEM_PER_THREAD"
 
 echo ">>> [2/3] build-cell-context  (cohort, cohort expression, CAI weights, tGCN)"
-run tauso build-cell-context
+run mapgap build-cell-context
 
 echo ">>> [3/3] build OligoAI training data  (download, split, canonical gene, index)"
 run python -u notebooks/data/OligoAI/setup_data.py --skip-process
 
-echo ">>> data setup complete. TAUSO_DATA_DIR=$TAUSO_DATA_DIR"
+echo ">>> data setup complete. MAPGAP_DATA_DIR=$MAPGAP_DATA_DIR"

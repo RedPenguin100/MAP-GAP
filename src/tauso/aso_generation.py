@@ -176,7 +176,7 @@ def design_asos(
                    5'UTR/CDS/3'UTR and start/stop features are annotated; ignored for a genome lookup.
     off_targets:   if True, also align every ranked candidate to the genome with Bowtie and return a
                    per-hit sequence off-target table (see below). Informational only -- it does not
-                   affect the features or the ranking. Needs the Bowtie index (`tauso setup-bowtie`).
+                   affect the features or the ranking. Needs the Bowtie index (`mapgap setup-bowtie`).
     off_target_max_distance: max mismatch distance to report off-target hits for (Bowtie -v).
     off_target_exclude_genes: extra gene symbols to treat as on-target and drop from the off-target
                    table. The candidates' own target gene is always excluded; for a custom
@@ -363,7 +363,7 @@ def _sequence_offtarget_table(ranked, *, genome, max_distance, exclude_genes, th
     exact mismatch `distance`, the genomic `region` (exon/intron/...), and the locus (chrom/start/
     strand). The candidates' own target gene plus any `exclude_genes` are dropped.
 
-    Requires the Bowtie index; raises with a `tauso setup-bowtie` instruction if it is missing, rather
+    Requires the Bowtie index; raises with a `mapgap setup-bowtie` instruction if it is missing, rather
     than triggering a multi-GB index build.
     """
     import os
@@ -375,7 +375,7 @@ def _sequence_offtarget_table(ranked, *, genome, max_distance, exclude_genes, th
     sentinel = os.path.join(os.path.dirname(paths["fasta"]), f"{genome}_bowtie_index", "SUCCESS")
     if not os.path.exists(sentinel):
         raise FileNotFoundError(
-            f"Bowtie index for {genome} not found; run `tauso setup-bowtie --genome {genome}` to use "
+            f"Bowtie index for {genome} not found; run `mapgap setup-bowtie --genome {genome}` to use "
             "off_targets=True (it needs the sequence off-target index)."
         )
 

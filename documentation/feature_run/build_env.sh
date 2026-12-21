@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 #
-# Build the reproducible tauso env from the explicit conda lock and
-# editable-install tauso.
+# Build the reproducible MAP-GAP env from the explicit conda lock and
+# editable-install the package.
 #
 # Path-relative and self-locating: the repo is the clone two levels above this
-# script (<BASE>/TAUSO/documentation/feature_run/build_env.sh), so <BASE> is the
+# script (<BASE>/MAP-GAP/documentation/feature_run/build_env.sh), so <BASE> is the
 # directory above the clone. Nothing is hard-coded; launch it however you like
 # (directly, or wrapped by a job scheduler):
 #
-#     bash <BASE>/TAUSO/documentation/feature_run/build_env.sh
+#     bash <BASE>/MAP-GAP/documentation/feature_run/build_env.sh
 #
 # Override via the environment if your layout differs:
 #     MM                 micromamba binary (default: $BASE/bin/micromamba, else PATH)
@@ -16,7 +16,7 @@
 #     ENV                env name           (default: tauso_repro)
 set -euo pipefail
 
-REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"   # the TAUSO clone
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"   # the MAP-GAP clone
 BASE="$(dirname "$REPO")"                                    # the chosen base dir
 
 export MAMBA_ROOT_PREFIX="$BASE/micromamba"
@@ -56,5 +56,5 @@ else
 fi
 
 echo ">>> verify"
-"$MM" run -n "$ENV" tauso --help | head
+"$MM" run -n "$ENV" mapgap --help | head
 "$MM" run -n "$ENV" python -c "import tauso; print('tauso OK', tauso.__file__)"

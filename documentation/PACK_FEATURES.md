@@ -1,7 +1,7 @@
 # Packing the feature cache
 
 `notebooks/features/pack_features.py` builds the wide feature-cache parquet that
-`tauso setup-features` downloads from Zenodo. Normal users never run it -- they just
+`mapgap setup-features` downloads from Zenodo. Normal users never run it -- they just
 `setup-features`. Only use it to publish a new feature-cache version.
 
 ## Usage

@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 from codonbias.scores import CodonAdaptationIndex
 
-# JSON written by `tauso build-cai-weights`: {cell_line: {codon: weight}}
+# JSON written by `mapgap build-cai-weights`: {cell_line: {codon: weight}}
 # plus a "Generic" entry holding the cohort-consensus fallback.
 CAI_WEIGHTS_FILENAME = "cai_weights.json"
 
@@ -50,7 +50,7 @@ def build_scorer_from_reference(
     cds_list: list[str], pseudocount: int = CAI_DEFAULT_PSEUDOCOUNT
 ) -> CodonAdaptationIndex:
     """Build a CodonAdaptationIndex from a list of reference CDS sequences.
-    Used at build-time by `tauso build-cai-weights`. See codonbias's own
+    Used at build-time by `mapgap build-cai-weights`. See codonbias's own
     docs for the meaning of `pseudocount`."""
     return CodonAdaptationIndex(ref_seq=cds_list, pseudocount=pseudocount)
 

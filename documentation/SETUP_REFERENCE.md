@@ -1,54 +1,55 @@
-# TAUSO Setup Reference
+# MAP-GAP Setup Reference
 
-A command, disk, and time cheat sheet. For explanations, see [Data Setup](DATA_SETUP.md).
+A command, disk, and time cheat sheet. For explanations, see [Data Setup](DATA_SETUP.md). (`mapgap` is also aliased as `tauso`; `MAPGAP_DATA_DIR` falls back to `TAUSO_DATA_DIR`.)
 
 ## Data directory
 
 ```bash
-# Per environment (persists, scoped to the tauso env)
+# Per environment (persists, scoped to the conda env)
 mamba activate tauso
-mamba env config vars set TAUSO_DATA_DIR=/path/to/your/data
+mamba env config vars set MAPGAP_DATA_DIR=/path/to/your/data
 mamba deactivate && mamba activate tauso
 
 # Shell-wide
-echo 'export TAUSO_DATA_DIR=/path/to/your/data' >> ~/.bashrc   # or ~/.zshrc
+echo 'export MAPGAP_DATA_DIR=/path/to/your/data' >> ~/.bashrc   # or ~/.zshrc
 
 # Current session only
-export TAUSO_DATA_DIR=/path/to/your/data
+export MAPGAP_DATA_DIR=/path/to/your/data
 
 # Where is it now?
 python -c "from tauso.data.data import get_data_dir; print(get_data_dir())"
 
 # Manage env vars
 mamba env config vars list
-mamba env config vars unset TAUSO_DATA_DIR
+mamba env config vars unset MAPGAP_DATA_DIR
 ```
 
-Default location: `~/.local/share/tauso`. Set this before the first `tauso setup-all`.
+Default location: `~/.local/share/mapgap` (reusing `~/.local/share/tauso` if present). Set this before the first `mapgap setup-all`.
 
 ## Setup commands
 
 ```bash
-# Everything the package downloads/builds (see TODO in DATA_SETUP.md — omits the two below)
-tauso setup-all                          # genome + bowtie + omics
-tauso build-cell-context                 # cohort + per-cell expression + CAI + tGCN
+# Full setup for feature extraction and model scoring
+mapgap setup-all                         # genome + bowtie + omics + rRNA
+mapgap build-cell-context                # cohort + per-cell expression + CAI + tGCN
+mapgap setup-model                       # trained MAP-GAP v1.0.0 XGBoost booster
 
 # Genome (required)
-tauso setup-genome [--genome GRCh38]     # genome FASTA + annotations + gffutils DB
-tauso setup-bowtie [-t THREADS]          # off-target alignment index
+mapgap setup-genome [--genome GRCh38]    # genome FASTA + annotations + gffutils DB
+mapgap setup-bowtie [-t THREADS]         # off-target alignment index
 
 # Omics
-tauso setup-omics                        # all of the below
-tauso setup-depmap                       # cell-line expression
-tauso setup-mrna-halflife                # mRNA stability
-tauso setup-tgcn                         # tRNA gene copy numbers (for tAI)
-tauso setup-attract                      # RBP motifs
-tauso setup-riboseq                      # 40S scanning + 80S elongation (Wagner 2020)
+mapgap setup-omics                       # all of the below
+mapgap setup-depmap                      # cell-line expression
+mapgap setup-mrna-halflife               # mRNA stability
+mapgap setup-tgcn                        # tRNA gene copy numbers (for tAI)
+mapgap setup-attract                     # RBP motifs
+mapgap setup-riboseq                     # 40S scanning + 80S elongation (Wagner 2020)
 
 # Cell context
-tauso build-cell-context                 # default cohort
-tauso build-cell-context HEPG2 HELA A549 # custom cohort (append)
-tauso build-cell-context --reset HEPG2   # replace cohort
+mapgap build-cell-context                # default cohort
+mapgap build-cell-context HEPG2 HELA A549 # custom cohort (append)
+mapgap build-cell-context --reset HEPG2  # replace cohort
 
 # Training data (only to train models / run tests — see TRAINING_DATA.md)
 python notebooks/data/OligoAI/setup_data.py
@@ -124,19 +125,20 @@ The genome and the off-target index account for most of this — they are the co
 
 ```bash
 # Minimal: genome + folding only (basic features; no off-target, no cell-specific)
-tauso setup-genome
+mapgap setup-genome
 
 # Off-target analysis
-tauso setup-genome
-tauso setup-bowtie -t $(nproc)
+mapgap setup-genome
+mapgap setup-bowtie -t $(nproc)
 
-# Full feature extraction
-tauso setup-all -t $(nproc)
-tauso build-cell-context
+# Full feature extraction + scoring
+mapgap setup-all -t $(nproc)
+mapgap build-cell-context
+mapgap setup-model
 
 # Model training (adds the training data — see TRAINING_DATA.md)
-tauso setup-all -t $(nproc)
-tauso build-cell-context
+mapgap setup-all -t $(nproc)
+mapgap build-cell-context
 python notebooks/data/OligoAI/setup_data.py
 ```
 

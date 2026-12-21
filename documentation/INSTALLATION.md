@@ -1,6 +1,6 @@
-# Installing TAUSO
+# Installing MAP-GAP
 
-TAUSO is distributed as a conda/pip package. Which environment you build depends on what you intend to do:
+MAP-GAP is distributed as a conda/pip package (CLI installed as both `mapgap` and `tauso`; internal Python import remains `tauso` for `v1.0.0` compatibility). Which environment you build depends on what you intend to do:
 
 - **Develop and run the models** — the full environment with development and analysis tooling. What most contributors want.
 - **Use and generate ASOs** — a minimal runtime environment.
@@ -27,7 +27,7 @@ sudo yum install gcc gcc-c++ zlib-devel
 
 ## Develop and run the models
 
-`environment-dev.yml` builds the conda environment and installs TAUSO in editable mode with the `[dev]` extras in a single step. Resolving and downloading the full dependency set takes several minutes, and longer on a cold conda cache.
+`environment-dev.yml` builds the conda environment (`tauso`) and installs MAP-GAP in editable mode with the `[dev]` extras in a single step. Resolving and downloading the full dependency set takes several minutes, and longer on a cold conda cache.
 
 ```bash
 mamba env create -f environment-dev.yml
@@ -38,13 +38,13 @@ Verify:
 
 ```bash
 python -c "import tauso; print(tauso.__file__)"
-tauso --help
+mapgap --help
 pytest --version
 ```
 
 ## Use and generate ASOs
 
-For the library at run time only, build the minimal environment and install TAUSO without the dev extras:
+For the library at run time only, build the minimal environment and install MAP-GAP without the dev extras:
 
 ```bash
 mamba env create -f environment.yml
@@ -72,20 +72,20 @@ The `[dev]` optional dependencies add the test suite and the analysis/plotting s
 
 ## Choosing a data directory
 
-TAUSO stores downloaded genomes and datasets in `~/.local/share/tauso` by default. A full setup is on the order of 10 GB (see [Data Setup](DATA_SETUP.md)), so decide where this should live **before** the first `tauso setup-all` — otherwise it populates the default location. To put it elsewhere, set `TAUSO_DATA_DIR`.
+MAP-GAP stores downloaded genomes and datasets in `~/.local/share/mapgap` by default (automatically reusing an existing `~/.local/share/tauso` directory if present). A full setup is on the order of 10–12 GB (see [Data Setup](DATA_SETUP.md)), so decide where this should live **before** the first `mapgap setup-all` — otherwise it populates the default location. To put it elsewhere, set `MAPGAP_DATA_DIR` (`TAUSO_DATA_DIR` is also honored as a fallback).
 
-Per environment (scoped to the `tauso` environment, persists across sessions):
+Per environment (scoped to the conda environment, persists across sessions):
 
 ```bash
 mamba activate tauso
-mamba env config vars set TAUSO_DATA_DIR=/path/to/your/data
+mamba env config vars set MAPGAP_DATA_DIR=/path/to/your/data
 mamba deactivate && mamba activate tauso        # reactivate to apply
 ```
 
 Shell-wide:
 
 ```bash
-echo 'export TAUSO_DATA_DIR=/path/to/your/data' >> ~/.bashrc   # or ~/.zshrc
+echo 'export MAPGAP_DATA_DIR=/path/to/your/data' >> ~/.bashrc   # or ~/.zshrc
 ```
 
 Confirm the active location:
