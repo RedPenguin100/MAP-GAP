@@ -16,7 +16,7 @@ class TGCNSourceSpec:
     builds per organism ever need to coexist we'll add a --genome override
     at that point."""
 
-    filename: str  # filename inside TAUSO_DATA_DIR
+    filename: str  # filename inside MAPGAP_DATA_DIR
     gtrnadb_genome: str  # GtRNAdb genome ID, e.g. "Hsapi38"
     gtrnadb_domain: str  # GtRNAdb taxonomic domain, e.g. "eukaryota"
     sha256: str  # pinned SHA256 of the on-disk CSV
@@ -50,7 +50,7 @@ def _load_scorer(source: TGCNSource) -> TrnaAdaptationIndex:
     path = os.path.join(get_data_dir(), spec.filename)
     if not os.path.exists(path):
         raise FileNotFoundError(
-            f"Missing tGCN file at {path}. Run 'tauso setup-tgcn --organism {source.name.lower()}' to download it."
+            f"Missing tGCN file at {path}. Run 'mapgap setup-tgcn --organism {source.name.lower()}' to download it."
         )
     tGCN = pd.read_csv(path)
     scorer = TrnaAdaptationIndex(tGCN=tGCN, s_values="dosReis", genetic_code=1)

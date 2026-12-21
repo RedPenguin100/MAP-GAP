@@ -1,6 +1,6 @@
 # Reproducible setup
 
-Path-relative setup for building the TAUSO environment reproducibly and running
+Path-relative setup for building the MAP-GAP environment reproducibly and running
 the feature + model pipeline. **Everything lives under one base directory you
 choose.** The commands assume nothing about how they're launched — run them
 directly, or wrap each step with whatever job scheduler you use. No paths,
@@ -18,10 +18,10 @@ Derived locations (used throughout):
 
 | under `$BASE` | purpose |
 |---------------|---------|
-| `$BASE/TAUSO`        | the repo clone |
+| `$BASE/MAP-GAP`      | the repo clone |
 | `$BASE/bin`          | the micromamba binary |
 | `$BASE/micromamba`   | env + package store (`MAMBA_ROOT_PREFIX`) |
-| `$BASE/.tauso_data`  | downloaded data (`TAUSO_DATA_DIR`) |
+| `$BASE/.tauso_data`  | downloaded data (`MAPGAP_DATA_DIR` / `TAUSO_DATA_DIR`) |
 
 Reproducibility anchors: the **explicit lock** (`conda-linux-64-dev.lock`) + a
 **pinned git commit**. Record both with any run.
@@ -62,8 +62,8 @@ stay untouched.
 
 ```bash
 cd "$BASE"
-git clone --recurse-submodules https://github.com/RedPenguin100/TAUSO.git TAUSO
-cd "$BASE/TAUSO"
+git clone --recurse-submodules https://github.com/RedPenguin100/MAP-GAP.git MAP-GAP
+cd "$BASE/MAP-GAP"
 git checkout <COMMIT>            # pin to a known commit and record it
 git submodule update --init --recursive
 
@@ -84,7 +84,7 @@ directory above the clone — and honours `MAMBA_ROOT_PREFIX` / `ENV` / `MM`
 overrides:
 
 ```bash
-bash "$BASE/TAUSO/documentation/feature_run/build_env.sh"
+bash "$BASE/MAP-GAP/documentation/feature_run/build_env.sh"
 ```
 
 It creates the env `tauso_repro` from `conda-linux-64-dev.lock` (only if
@@ -106,15 +106,15 @@ One self-locating script, [`setup_data.sh`](./setup_data.sh), runs the whole
 chain in the correct, non-redundant order:
 
 ```bash
-bash "$BASE/TAUSO/documentation/feature_run/setup_data.sh"
+bash "$BASE/MAP-GAP/documentation/feature_run/setup_data.sh"
 ```
 
 It runs (verified against `cli.py`):
-1. `tauso setup-all` — genome → bowtie → omics, where **omics** =
+1. `mapgap setup-all` — genome → bowtie → omics, where **omics** =
    DepMap, mRNA half-life, tGCN, **ATtRACT RBP motifs**, and the **ribo-seq**
    bigWig. (So the omics sub-steps are *not* called separately — that would be
    redundant.)
-2. `tauso build-cell-context` — cohort, per-cell expression, CAI weights, tGCN.
+2. `mapgap build-cell-context` — cohort, per-cell expression, CAI weights, tGCN.
 3. `notebooks/data/OligoAI/setup_data.py --skip-process` — build the OligoAI
    training data (download → split → canonical gene → index).
 
@@ -123,7 +123,7 @@ It runs (verified against `cli.py`):
   `build-cell-context`) — idempotent, so harmless.
 - Bowtie is the long pole. The script uses `nproc` threads + 2048 MB/thread by
   default; override with `BOWTIE_THREADS` / `BOWTIE_MEM_PER_THREAD`. To isolate
-  just bowtie: `micromamba run -n tauso_repro tauso setup-bowtie -t <N> --mem-per-thread <MB>`.
+  just bowtie: `micromamba run -n tauso_repro mapgap setup-bowtie -t <N> --mem-per-thread <MB>`.
 - Downloads genome / DepMap / bowtie sources — needs outbound internet.
 
 ---
@@ -131,7 +131,7 @@ It runs (verified against `cli.py`):
 ## Phase 4 — calculate all features
 
 ```bash
-cd "$BASE/TAUSO"
+cd "$BASE/MAP-GAP"
 micromamba run -n tauso_repro \
   python -u -m notebooks.features.calculate_features --dataset oligo --cpus 64 --overwrite
 ```
@@ -145,7 +145,7 @@ micromamba run -n tauso_repro \
 ## Phase 5 — models
 
 ```bash
-cd "$BASE/TAUSO"
+cd "$BASE/MAP-GAP"
 micromamba run -n tauso_repro \
   python -u notebooks/models/deploy.py --use-calculated
 ```

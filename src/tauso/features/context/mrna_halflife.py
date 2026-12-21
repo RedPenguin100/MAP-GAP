@@ -88,7 +88,7 @@ def select_conditions(df, conditions):
 
 def load_halflife_mapping(species=HALFLIFE_SPECIES, conditions=HALFLIFE_BASELINE_CONDITIONS):
     """
-    Loads the TTDB data using the tauso directory structure.
+    Loads the TTDB data using the MAP-GAP data directory structure.
     Returns a dictionary: {(Gene_Symbol, Cell_Line): Half_Life_Hours}
     """
     data_dir = get_data_dir()
@@ -97,7 +97,7 @@ def load_halflife_mapping(species=HALFLIFE_SPECIES, conditions=HALFLIFE_BASELINE
     logger.info(f"Loading half-life data from {path}...")
 
     if not os.path.exists(path):
-        raise FileNotFoundError(f"Data file not found at {path}. Run 'tauso setup-mrna-halflife' first.")
+        raise FileNotFoundError(f"Data file not found at {path}. Run 'mapgap setup-mrna-halflife' first.")
 
     # 1. Load necessary columns. Parquet is columnar, so this reads only these
     # (we use 'gene_name_y' standardized and 'condition' for filtering).
@@ -108,7 +108,7 @@ def load_halflife_mapping(species=HALFLIFE_SPECIES, conditions=HALFLIFE_BASELINE
     have = set(pq.ParquetFile(path).schema_arrow.names)
     missing = [c for c in HALFLIFE_SOURCE_COLUMNS if c not in have]
     if missing:
-        raise ValueError(f"{path} is missing {missing}. Rebuild it with 'tauso setup-mrna-halflife --force'.")
+        raise ValueError(f"{path} is missing {missing}. Rebuild it with 'mapgap setup-mrna-halflife --force'.")
     df = pq.read_table(path, columns=HALFLIFE_SOURCE_COLUMNS).to_pandas(strings_to_categorical=True)
 
     # 2. Rename for clarity

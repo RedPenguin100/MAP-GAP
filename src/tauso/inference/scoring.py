@@ -5,7 +5,7 @@ within-experiment efficacy *deviation* (the clean_exp target), so the output is 
 higher = more predicted knockdown relative to an experiment's mean. Rank candidates against each
 other within a target; the absolute value is not a percent-inhibition prediction.
 
-The model is large (~100 MB) so it is not committed to git; download it with `tauso setup-model`.
+The model is large (~100 MB) so it is not committed to git; download it with `mapgap setup-model`.
 """
 
 import json
@@ -41,7 +41,7 @@ def score_column(version: str = DEFAULT_VERSION) -> str:
 
 def model_path(version=DEFAULT_VERSION):
     """Local path to the booster for `version`, under <data_dir>/models/. Does not download it;
-    run `tauso setup-model` to provision it."""
+    run `mapgap setup-model` to provision it."""
     if version not in MODEL_FILES:
         raise KeyError(f"No model registered for version {version!r}.")
     return Path(get_data_dir()) / "models" / MODEL_FILES[version]["filename"]
@@ -61,7 +61,7 @@ def convert_model_to_binary(version=DEFAULT_VERSION):
     """
     path = model_path(version)
     if not path.exists():
-        message = f"Model '{version}' not found at {path}. Run `tauso setup-model` to download it."
+        message = f"Model '{version}' not found at {path}. Run `mapgap setup-model` to download it."
         logger.error(message)
         raise FileNotFoundError(message)
 
@@ -80,7 +80,7 @@ def convert_model_to_binary(version=DEFAULT_VERSION):
 @lru_cache(maxsize=None)
 def load_model(version=DEFAULT_VERSION):
     """Return (booster, feature_names) for `tauso_score_<version>`. The booster must already be
-    present locally (run `tauso setup-model` to download it); the feature list ships in the package."""
+    present locally (run `mapgap setup-model` to download it); the feature list ships in the package."""
     binary = binary_model_path(version)
     if not binary.exists():
         binary = convert_model_to_binary(version)

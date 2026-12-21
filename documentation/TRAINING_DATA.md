@@ -1,6 +1,6 @@
-# TAUSO Training Data
+# MAP-GAP Training Data
 
-This step prepares the antisense-oligonucleotide dataset used to train and test TAUSO's models. It is **not** required to compute features or run off-target analysis — only to train models or run the test suite.
+This step prepares the antisense-oligonucleotide dataset used to train and test MAP-GAP's models. It is **not** required to compute features or run off-target analysis — only to train models or run the test suite.
 
 It builds on a completed [data setup](DATA_SETUP.md): the canonical-gene and structure steps use the genome and the bowtie off-target index, so both must already be in place.
 
@@ -20,4 +20,4 @@ It orchestrates the numbered steps in `notebooks/data/OligoAI/`, writing each st
 4. **`2_5_index`** — assign each oligo a stable `index_oligo` over the full raw set, so downstream joins are order-independent.
 5. **`3_process_data`** — compute structure features, filter (unsupported chemistries, unmapped sequences, missing labels), and average replicate measurements into the dataset the model reads.
 
-Step 3 needs the genome (`tauso setup-genome`); pass `--skip-process` to stop after indexing (enough for the feature pipeline, which reads the indexed table). On a cluster, run with `python -u` (or `PYTHONUNBUFFERED=1`) so logs stream live.
+Step 3 needs the genome (`mapgap setup-genome`); pass `--skip-process` to stop after indexing (enough for the feature pipeline, which reads the indexed table). On a cluster, run with `python -u` (or `PYTHONUNBUFFERED=1`) so logs stream live.

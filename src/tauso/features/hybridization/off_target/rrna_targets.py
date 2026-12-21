@@ -3,9 +3,9 @@
 rRNA dominates total RNA, so RiboGreen / total-RNA-normalized assays are sensitive to
 ASOs that hybridize rRNA — a signal the transcriptome off-target features miss (18S/28S
 are absent from GRCh38; rRNA is ~zero-weighted by rRNA-depleted RNA-seq). The mature
-cytoplasmic rRNA RefSeq sequences are fetched into the data dir by `tauso setup-rrna`.
+cytoplasmic rRNA RefSeq sequences are fetched into the data dir by `mapgap setup-rrna`.
 
-The reference FASTA is fetched by `tauso setup-rrna` (see cli.py); this module only holds
+The reference FASTA is fetched by `mapgap setup-rrna` (see cli.py); this module only holds
 the rRNA-specific accessions and the loci injected into off-target scoring. FASTA parsing
 lives in tauso.genome.fasta.
 """
@@ -35,7 +35,7 @@ def load_rrna_sequences(path: Path | None = None) -> dict[str, str]:
     """Read the rRNA reference FASTA into {feature_name: sequence}."""
     path = path or reference_path()
     if not path.exists():
-        raise FileNotFoundError(f"rRNA reference FASTA not found at {path}. Run `tauso setup-rrna`.")
+        raise FileNotFoundError(f"rRNA reference FASTA not found at {path}. Run `mapgap setup-rrna`.")
     return read_fasta(path)
 
 

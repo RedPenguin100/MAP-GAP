@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use MAP-GAP in your research, please cite this software and the accompanying manuscript."
+title: "MAP-GAP: Mechanistic Antisense Oligonucleotide Efficacy Prediction and Gapmer Design Toolkit"
+type: software
+version: "1.0.0"
+license: CC-BY-NC-4.0
+repository-code: "https://github.com/RedPenguin100/MAP-GAP"
+url: "https://map-gap.com"
+authors:
+  - family-names: Kovaliov
+    given-names: Michael
+    # Add co-authors before archival release if desired
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.23001613"
+    description: "MAP-GAP v1.0.0 trained XGBoost models"
+  - type: doi
+    value: "10.5281/zenodo.24633887"
+    description: "MAP-GAP 679-feature matrix and competitor benchmark scores"
+keywords:
+  - antisense oligonucleotides
+  - gapmers
+  - RNA therapeutics
+  - machine learning
+  - XGBoost
+  - molecular dynamics

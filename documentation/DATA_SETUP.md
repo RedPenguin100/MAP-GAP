@@ -1,26 +1,27 @@
-# TAUSO Data Setup
+# MAP-GAP Data Setup
 
-TAUSO computes its features from a genome, an off-target alignment index, and several omics datasets. These are downloaded and built locally with the `tauso` CLI rather than shipped with the package. A complete setup is on the order of 10 GB and is dominated by downloading the genome and constructing the bowtie off-target index — there is no shortcut around either if you want off-target analysis.
+MAP-GAP computes its features from a genome, an off-target alignment index, and several omics datasets. These are downloaded and built locally with the `mapgap` CLI (also aliased as `tauso`) rather than shipped with the package. A complete setup is on the order of 10–12 GB and is dominated by downloading the genome and constructing the bowtie off-target index — there is no shortcut around either if you want off-target analysis.
 
-Install TAUSO first ([Installation](INSTALLATION.md)). Everything below writes to `TAUSO_DATA_DIR` (default `~/.local/share/tauso`); fix that location before you start — see [Choosing a data directory](INSTALLATION.md#choosing-a-data-directory).
+Install MAP-GAP first ([Installation](INSTALLATION.md)). Everything below writes to `MAPGAP_DATA_DIR` (falling back to `TAUSO_DATA_DIR`, default `~/.local/share/mapgap`); fix that location before you start — see [Choosing a data directory](INSTALLATION.md#choosing-a-data-directory).
 
 ## All at once
 
 ```bash
-tauso setup-all            # genome + bowtie index + omics
-tauso build-cell-context   # per-cell expression, CAI weights, human tGCN
+mapgap setup-all            # genome + bowtie index + omics + rRNA reference
+mapgap build-cell-context   # per-cell expression, CAI weights, human tGCN
+mapgap setup-model          # trained MAP-GAP v1.0.0 XGBoost booster (Zenodo 23001613)
 ```
 
 `setup-all` is idempotent: datasets already present are verified by hash and skipped unless `--force` is given. On a multi-core machine, pass `-t $(nproc)` to parallelize the bowtie index. Expect the better part of an hour, most of it in indexing.
 
-> **TODO:** `setup-all` does not actually set up everything — it omits `build-cell-context` (above) and the model training data ([Training Data](TRAINING_DATA.md)). Either fold those in, or rename the command so it matches its behaviour.
+> **Note:** `setup-all` covers the genome, Bowtie index, omics tables, and rRNA reference. Run `mapgap build-cell-context` and `mapgap setup-model` afterwards to enable per-cell features and model inference (and see [Training Data](TRAINING_DATA.md) if you want to retrain models or run the full test suite).
 
 ## One step at a time
 
 ### Genome and annotations (required)
 
 ```bash
-tauso setup-genome [--genome GRCh38]
+mapgap setup-genome [--genome GRCh38]
 ```
 
 Downloads the FASTA genome and GTF/GFF annotations and builds a gffutils database for fast gene lookups. GRCh38 (human) is supported; GRCm39 (mouse) is a work in progress and not yet fully supported. The FASTA and the annotation database are the largest single items, several GB each.
@@ -28,49 +29,51 @@ Downloads the FASTA genome and GTF/GFF annotations and builds a gffutils databas
 ### Bowtie off-target index (required for off-target analysis)
 
 ```bash
-tauso setup-bowtie [-t THREADS] [--mem-per-thread MB]
+mapgap setup-bowtie [-t THREADS] [--mem-per-thread MB]
 ```
 
 Builds the bowtie index used for off-target search. Single-threaded this takes 30–60 minutes and scales with `-t`. Default memory is 800 MB/thread.
 
-# Debian/Ubuntu
-sudo apt-get install build-essential zlib1g-dev
-# RHEL/CentOS
-sudo yum install gcc gcc-c++ zlib-devel
-```
-
 ### Omics datasets (required for cell-context features)
 
 ```bash
-tauso setup-omics          # all of the below at once
+mapgap setup-omics          # all of the below at once
 ```
 
 or individually:
 
 ```bash
-tauso setup-depmap         # DepMap cell-line expression (Public 25Q3), CSV → Parquet
-tauso setup-mrna-halflife  # mRNA half-life (TTDB)
-tauso setup-tgcn           # tRNA gene copy numbers (GtRNAdb), used for tAI
-tauso setup-attract        # ATtRACT RNA-binding-protein motifs
-tauso setup-riboseq        # 40S scanning + 80S elongation tracks (Wagner 2020)
+mapgap setup-depmap         # DepMap cell-line expression (Public 25Q3), CSV → Parquet
+mapgap setup-mrna-halflife  # mRNA half-life (TTDB)
+mapgap setup-tgcn           # tRNA gene copy numbers (GtRNAdb), used for tAI
+mapgap setup-attract        # ATtRACT RNA-binding-protein motifs
+mapgap setup-riboseq        # 40S scanning + 80S elongation tracks (Wagner 2020)
 ```
 
 ### Cell context (required for per-cell features)
 
 ```bash
-tauso build-cell-context [CELL_NAMES...] [--reset] [--no-cai]
+mapgap build-cell-context [CELL_NAMES...] [--reset] [--no-cai]
 ```
 
 Registers a cohort of cell lines (a default set of 30 if none are named), extracts per-cell expression from DepMap, computes per-cell CAI (Codon Adaptation Index) weights, and sets up the human tGCN data.
 
 ```bash
-tauso build-cell-context                      # default cohort
-tauso build-cell-context HEPG2 HELA A549      # custom cohort (append)
-tauso build-cell-context --reset HEPG2 HELA   # replace the cohort
-tauso build-cell-context --no-cai             # skip CAI weights
+mapgap build-cell-context                      # default cohort
+mapgap build-cell-context HEPG2 HELA A549      # custom cohort (append)
+mapgap build-cell-context --reset HEPG2 HELA   # replace the cohort
+mapgap build-cell-context --no-cai             # skip CAI weights
 ```
 
 Writes `cell_cohort.json`, `processed_expression/`, and `cai_weights.json` to the data directory.
+
+### Trained model weights (required for scoring / `design_asos`)
+
+```bash
+mapgap setup-model
+```
+
+Downloads the trained MAP-GAP `v1.0.0` XGBoost booster from Zenodo (`10.5281/zenodo.23001613`), verifies its MD5 checksum, and caches it under `<MAPGAP_DATA_DIR>/models/`.
 
 ## Verifying
 

@@ -9,21 +9,26 @@ import pyranges as pr
 from platformdirs import user_data_dir
 from pyfaidx import Fasta
 
-APP_NAME = "tauso"
+APP_NAME = "mapgap"
+LEGACY_APP_NAME = "tauso"
 
 
 logger = logging.getLogger(__name__)
 
 
 def get_data_dir():
-    # 1. Check for Docker/Render Environment Variable override
-    env_path = os.environ.get("TAUSO_DATA_DIR")
+    # 1. Explicit environment override: prefer MAPGAP_DATA_DIR, fall back to legacy TAUSO_DATA_DIR
+    env_path = os.environ.get("MAPGAP_DATA_DIR") or os.environ.get("TAUSO_DATA_DIR")
 
     if env_path:
         d = env_path
     else:
-        # 2. Fallback to standard User Data Dir (e.g., ~/.local/share/tauso)
-        d = user_data_dir(APP_NAME)
+        # 2. Fallback to standard User Data Dir (~/.local/share/mapgap), reusing an existing
+        #    legacy ~/.local/share/tauso directory when present so existing installs do not
+        #    re-download ~10 GB of reference data.
+        preferred = user_data_dir(APP_NAME)
+        legacy = user_data_dir(LEGACY_APP_NAME)
+        d = legacy if (not os.path.exists(preferred) and os.path.exists(legacy)) else preferred
 
     # Ensure the directory exists (works for both paths)
     os.makedirs(d, exist_ok=True)
@@ -92,7 +97,7 @@ def ensure_gene_intervals(genome="GRCh38"):
         return cache
 
     if not os.path.exists(paths["gtf_gz"]):
-        raise FileNotFoundError(f"GTF for {genome} not found. Run 'tauso setup-genome --genome {genome}'")
+        raise FileNotFoundError(f"GTF for {genome} not found. Run 'mapgap setup-genome --genome {genome}'")
     logger.info("Building the gene interval cache for %s (first use only)...", genome)
     df = _parse_gene_intervals(paths["gtf_gz"])
     tmp = f"{cache}.{os.getpid()}.tmp"  # write-then-rename: a crash must not leave a half file
@@ -106,7 +111,7 @@ def load_gtf_db(genome="GRCh38"):
     """Returns the gffutils database for the specified genome."""
     paths = get_paths(genome)
     if not os.path.exists(paths["gtf_db"]):
-        raise FileNotFoundError(f"Database for {genome} not found. Run 'tauso setup-genome --genome {genome}'")
+        raise FileNotFoundError(f"Database for {genome} not found. Run 'mapgap setup-genome --genome {genome}'")
     return gffutils.FeatureDB(paths["gtf_db"])
 
 
@@ -114,21 +119,21 @@ def load_gff_db(genome="GRCh38"):
     """Returns the gffutils database for the specified genome."""
     paths = get_paths(genome)
     if not os.path.exists(paths["gff_db"]):
-        raise FileNotFoundError(f"Database for {genome} not found. Run 'tauso setup-genome --genome {genome}'")
+        raise FileNotFoundError(f"Database for {genome} not found. Run 'mapgap setup-genome --genome {genome}'")
     return gffutils.FeatureDB(paths["gff_db"])
 
 
 def load_gff_pyranges(genome="GRCh38"):
     paths = get_paths(genome)
     if not os.path.exists(paths["gff"]):
-        raise FileNotFoundError(f"GFF for {genome} not found. Run 'tauso setup-genome --genome {genome}'")
+        raise FileNotFoundError(f"GFF for {genome} not found. Run 'mapgap setup-genome --genome {genome}'")
     return pr.read_gff3(paths["gff"])
 
 
 def load_gtf_pyranges(genome="GRCh38"):
     paths = get_paths(genome)
     if not os.path.exists(paths["gtf"]):
-        raise FileNotFoundError(f"GTF for {genome} not found. Run 'tauso setup-genome --genome {genome}'")
+        raise FileNotFoundError(f"GTF for {genome} not found. Run 'mapgap setup-genome --genome {genome}'")
     return pr.read_gtf(paths["gtf"])
 
 
@@ -183,5 +188,5 @@ def load_genome(genome="GRCh38"):
     """Returns the pyfaidx Fasta object."""
     paths = get_paths(genome)
     if not os.path.exists(paths["fasta"]):
-        raise FileNotFoundError(f"FASTA for {genome} not found. Run 'tauso setup-genome --genome {genome}'")
+        raise FileNotFoundError(f"FASTA for {genome} not found. Run 'mapgap setup-genome --genome {genome}'")
     return Fasta(paths["fasta"])

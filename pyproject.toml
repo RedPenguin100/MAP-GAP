@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "tauso"
 version = "1.0.0"
-description = "TAUSO: ASO design toolkit"
+description = "MAP-GAP: Mechanistic ASO efficacy prediction and design toolkit"
 readme = "README.md"
 requires-python = ">=3.12"
 license = "CC-BY-NC-4.0"
@@ -77,7 +77,7 @@ where = ["src"]
 include = ["tauso*"]
 
 [project.scripts]
-
+mapgap = "tauso.cli:main"
 tauso = "tauso.cli:main"
 
 [tool.ruff]

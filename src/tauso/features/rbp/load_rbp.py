@@ -9,7 +9,7 @@ from ...data.data import get_data_dir
 logger = logging.getLogger(__name__)
 
 # Files sourced from a frozen ATtRACT mirror on Zenodo (https://zenodo.org/records/20366079).
-# Downloaded into TAUSO_DATA_DIR via `tauso setup-attract`.
+# Downloaded into MAPGAP_DATA_DIR via `mapgap setup-attract`.
 _DATA_DIR = os.path.join(get_data_dir(), "attract")
 
 _MIN_MOTIF_LEN = 6
@@ -73,7 +73,7 @@ def load_attract_data():
 
     # Check if they exist before running
     if not os.path.exists(csv_path) or not os.path.exists(pwm_path):
-        raise FileNotFoundError(f"ATtRACT files not found in {_DATA_DIR}. Run 'tauso setup-attract' to download them.")
+        raise FileNotFoundError(f"ATtRACT files not found in {_DATA_DIR}. Run 'mapgap setup-attract' to download them.")
 
     logger.info("Loading RBP metadata from %s...", csv_path)
     df = pd.read_csv(csv_path)
