@@ -38,7 +38,7 @@ Reference genomes, off-target indices, omics tables, and trained model weights a
 ```bash
 mapgap setup-all              # genome, bowtie off-target index, omics, rRNA reference
 mapgap build-cell-context     # per-cell expression, CAI weights, human tGCN
-mapgap setup-model            # trained MAP-GAP v1.0.0 XGBoost booster (Zenodo 23001613)
+mapgap setup-model            # trained MAP-GAP v1.0.0 XGBoost booster (Zenodo 25506444)
 ```
 
 **→ Complete guide:** [Data Setup Guide](documentation/DATA_SETUP.md)
@@ -71,7 +71,7 @@ Feature computation is the main runtime cost — scoring a full human pre-mRNA c
 
 | Artifact | Zenodo Record / DOI | Notes |
 |---|---|---|
-| Trained MAP-GAP `v1.0.0` XGBoost models | [10.5281/zenodo.23001613](https://doi.org/10.5281/zenodo.23001613) | Fetched by `mapgap setup-model` |
+| Trained MAP-GAP `v1.0.0` XGBoost models | [10.5281/zenodo.25506444](https://doi.org/10.5281/zenodo.25506444) | Fetched by `mapgap setup-model` |
 | 679-feature matrix (`atlas_v3.parquet`) & competitor baselines | [10.5281/zenodo.24633887](https://doi.org/10.5281/zenodo.24633887) | Fetched by `mapgap setup-features` |
 | Raw ASO Atlas dataset (from `barneyhill/OligoAI`, Apache-2.0) | [10.5281/zenodo.20794660](https://doi.org/10.5281/zenodo.20794660) | Used by `notebooks/data/OligoAI/setup_data.py` |
 | Cytoplasmic rRNA off-target reference (NCBI RefSeq) | [10.5281/zenodo.21071791](https://doi.org/10.5281/zenodo.21071791) | Fetched by `mapgap setup-rrna` |
