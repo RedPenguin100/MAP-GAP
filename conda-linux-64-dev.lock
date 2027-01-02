@@ -138,7 +138,7 @@ https://conda.anaconda.org/conda-forge/noarch/prometheus_client-0.27.0-pyhd8ed1a
 https://conda.anaconda.org/conda-forge/linux-64/psutil-7.2.2-py312h1b36aeb_4.conda#5fc947a843d3a76b158e5cca4dbce5b4
 https://conda.anaconda.org/conda-forge/noarch/ptyprocess-0.7.0-pyhd8ed1ab_1.conda#7d9daffbb8d8e0af0f769dbbcd173a54
 https://conda.anaconda.org/conda-forge/noarch/pure_eval-0.2.4-pyhd8ed1ab_0.conda#35993ea8ef5e76333e6efb6a0ffb3771
-https://conda.anaconda.org/conda-forge/noarch/pycparser-3.12-pyh5ded981_1.conda#3c2d671ef0bc5a0e8d1f7e6c4286af0b
+https://conda.anaconda.org/conda-forge/noarch/pycparser-3.13-pyh5ded981_0.conda#12ae3dbe088516236755564bff6c747b
 https://conda.anaconda.org/conda-forge/noarch/pygments-2.21.1-pyh5ded981_0.conda#3d05314dab77426ef73571c3889e482e
 https://conda.anaconda.org/conda-forge/noarch/python-fastjsonschema-2.22.3-pyh5ded981_0.conda#09f96d214ac5579ea0b071573634a383
 https://conda.anaconda.org/conda-forge/noarch/python-tzdata-2026.6-pyh5ded981_0.conda#cddcce875e2021c3a5b9dbecffb70d92
@@ -146,7 +146,7 @@ https://conda.anaconda.org/conda-forge/linux-64/pyyaml-6.0.5-py312h8b7ec3f_0.con
 https://conda.anaconda.org/conda-forge/noarch/rfc3986-validator-0.1.1-pyh9f0ad1d_0.tar.bz2#912a71cc01012ee38e6b90ddd561e36f
 https://conda.anaconda.org/conda-forge/linux-64/rpds-py-2026.12.2-py312hc767a74_0.conda#d145221febf489845971dabb1187cd51
 https://conda.anaconda.org/conda-forge/linux-64/ruff-0.15.12-h994f30f_0.conda#3c8f229055ad244fa3a97c6c45b77099
-https://conda.anaconda.org/conda-forge/noarch/send2trash-2.2.0-pyh4a3486f_0.conda#a589db2c9de9ffd6e05c365508f6f2d6
+https://conda.anaconda.org/conda-forge/noarch/send2trash-2.3.0-pyh4a3486f_0.conda#9a7d365d9735a1d39c7b02f6c433fd20
 https://conda.anaconda.org/conda-forge/noarch/setuptools-84.2.1-pyhe730653_0.conda#d41f95b8f1553165b2cc2f37162dac9c
 https://conda.anaconda.org/conda-forge/noarch/six-1.17.0-pyhe01879c_1.conda#3339e3b65d58accf4ca4fb8748ab16b3
 https://conda.anaconda.org/conda-forge/noarch/soupsieve-4.1.6-pyhd8ed1ab_0.conda#52a27cacdf5f72a17712e74cc838321b
@@ -182,7 +182,7 @@ https://conda.anaconda.org/conda-forge/noarch/jupyterlab_pygments-0.3.0-pyhd8ed1
 https://conda.anaconda.org/conda-forge/linux-64/libgd-2.3.3-h664153b_14.conda#bfc746ed92c51fa49d761cf3d429f6b5
 https://conda.anaconda.org/conda-forge/linux-64/libgl-devel-1.7.1-ha4b6fd6_1.conda#17ab093f1c8dd4af97ec44d3e691c8ec
 https://conda.anaconda.org/conda-forge/noarch/matplotlib-inline-0.2.2-pyh5ded981_1.conda#b7209abfe74a1b39387e397ff8eff635
-https://conda.anaconda.org/conda-forge/linux-64/numpy-2.5.5-py312he827f4e_1.conda#733b1d171d76049f1074aa718d4f56bf
+https://conda.anaconda.org/conda-forge/linux-64/numpy-2.6.0-py312he827f4e_0.conda#9188be8d0e2901ec2f9538f88d28e301
 https://conda.anaconda.org/conda-forge/noarch/overrides-7.7.0-pyhd8ed1ab_1.conda#e51f1e4089cad105b6cac64bd8166587
 https://conda.anaconda.org/conda-forge/noarch/pexpect-4.9.0-pyhd8ed1ab_1.conda#d0d408b1f18883a944376da5cf8101ea
 https://conda.anaconda.org/conda-forge/noarch/python-dateutil-4.0.0-pyh5ded981_0.conda#32ce63457e76085c204f2db1ec8fef01
